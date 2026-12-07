@@ -65,7 +65,7 @@ warung/
 
 1. **Clone repository**
    ```bash
-   git clone <URL_REPOSITORY_ANDA>
+   git clone https://github.com/theka-boop/warung.git
    cd warung
    ```
 
