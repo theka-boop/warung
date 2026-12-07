@@ -1,0 +1,197 @@
+<mxfile host="Electron" modified="2026-07-15T00:00:00.000Z" agent="5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/21.6.8 Chrome/114.0.5735.289 Electron/25.8.4 Safari/537.36" version="21.6.8" type="device">
+  <diagram id="diagram_allow" name="Allow Scenario Sequence">
+    <mxGraphModel dx="1000" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- Judul Diagram -->
+        <mxCell id="title" value="Sequence Diagram - Skenario &quot;Allow&quot; (Trafik Normal)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14;fontStyle=1;fontFamily=Times New Roman;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="180" y="10" width="460" height="30" as="geometry" />
+        </mxCell>
+        
+        <!-- Lifeline 1: Client -->
+        <mxCell id="ll_client" value="Client" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;elbowEdgeStyle&quot;,&quot;elbow&quot;:&quot;vertical&quot;,&quot;curved&quot;:0,&quot;rounded&quot;:0};strokeColor=#000000;fillColor=#ffffff;fontFamily=Times New Roman;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="60" y="60" width="100" height="500" as="geometry" />
+        </mxCell>
+        <mxCell id="act_client" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;strokeColor=#000000;fillColor=#ffffff;" vertex="1" parent="ll_client">
+          <mxGeometry x="45" y="70" width="10" height="400" as="geometry" />
+        </mxCell>
+        
+        <!-- Lifeline 2: Aplikasi PHP -->
+        <mxCell id="ll_app" value="Aplikasi PHP" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;elbowEdgeStyle&quot;,&quot;elbow&quot;:&quot;vertical&quot;,&quot;curved&quot;:0,&quot;rounded&quot;:0};strokeColor=#000000;fillColor=#ffffff;fontFamily=Times New Roman;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="240" y="60" width="100" height="500" as="geometry" />
+        </mxCell>
+        <mxCell id="act_app" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;strokeColor=#000000;fillColor=#ffffff;" vertex="1" parent="ll_app">
+          <mxGeometry x="45" y="70" width="10" height="390" as="geometry" />
+        </mxCell>
+        
+        <!-- Lifeline 3: WafEngine -->
+        <mxCell id="ll_waf" value="WafEngine" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;elbowEdgeStyle&quot;,&quot;elbow&quot;:&quot;vertical&quot;,&quot;curved&quot;:0,&quot;rounded&quot;:0};strokeColor=#000000;fillColor=#ffffff;fontFamily=Times New Roman;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="440" y="60" width="100" height="500" as="geometry" />
+        </mxCell>
+        <mxCell id="act_waf" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;strokeColor=#000000;fillColor=#ffffff;" vertex="1" parent="ll_waf">
+          <mxGeometry x="45" y="90" width="10" height="290" as="geometry" />
+        </mxCell>
+        
+        <!-- Lifeline 4: ML Inference API -->
+        <mxCell id="ll_ml" value="ML Inference API" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;elbowEdgeStyle&quot;,&quot;elbow&quot;:&quot;vertical&quot;,&quot;curved&quot;:0,&quot;rounded&quot;:0};strokeColor=#000000;fillColor=#ffffff;fontFamily=Times New Roman;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="650" y="60" width="120" height="500" as="geometry" />
+        </mxCell>
+        <mxCell id="act_ml" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;strokeColor=#000000;fillColor=#ffffff;" vertex="1" parent="ll_ml">
+          <mxGeometry x="55" y="220" width="10" height="70" as="geometry" />
+        </mxCell>
+        
+        <!-- Stacked Activation Box for detectCsrf Self-Call -->
+        <mxCell id="act_waf_csrf" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;strokeColor=#000000;fillColor=#ffffff;" vertex="1" parent="ll_waf">
+          <mxGeometry x="50" y="120" width="10" height="30" as="geometry" />
+        </mxCell>
+        
+        <!-- Stacked Activation Box for detectBruteForce Self-Call -->
+        <mxCell id="act_waf_bf" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;strokeColor=#000000;fillColor=#ffffff;" vertex="1" parent="ll_waf">
+          <mxGeometry x="50" y="170" width="10" height="30" as="geometry" />
+        </mxCell>
+        
+        <!-- Stacked Activation Box for detectMlAttack Self-Call -->
+        <mxCell id="act_waf_ml" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;strokeColor=#000000;fillColor=#ffffff;" vertex="1" parent="ll_waf">
+          <mxGeometry x="50" y="220" width="10" height="130" as="geometry" />
+        </mxCell>
+
+        <!-- Messages / Arrows -->
+        
+        <!-- 1. Client to Aplikasi PHP: HTTP Request -->
+        <mxCell id="msg_req" value="HTTP Request (GET/POST)" style="html=1;verticalAlign=bottom;endArrow=block;strokeColor=#000000;fontFamily=Times New Roman;fontSize=10;endFill=1;" edge="1" parent="1" source="act_client" target="act_app">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="115" y="130" as="sourcePoint" />
+            <mxPoint x="280" y="130" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="200" y="130" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- 2. Aplikasi PHP to WafEngine: run() -->
+        <mxCell id="msg_run" value="WafEngine.run()" style="html=1;verticalAlign=bottom;endArrow=block;strokeColor=#000000;fontFamily=Times New Roman;fontSize=10;endFill=1;" edge="1" parent="1" source="act_app" target="act_waf">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="295" y="150" as="sourcePoint" />
+            <mxPoint x="480" y="150" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="390" y="150" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- 3. Self-Call detectCsrf() -->
+        <mxCell id="msg_csrf_call" value="detectCsrf()" style="html=1;verticalAlign=bottom;endArrow=block;strokeColor=#000000;fontFamily=Times New Roman;fontSize=10;endFill=1;entryX=1;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="act_waf" target="act_waf_csrf">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="500" y="170" as="sourcePoint" />
+            <mxPoint x="520" y="170" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="520" y="180" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- 3b. Self-Call return false -->
+        <mxCell id="msg_csrf_ret" value="false" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;strokeColor=#000000;fontFamily=Times New Roman;fontSize=10;" edge="1" parent="1" source="act_waf_csrf" target="act_waf">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="520" y="210" as="sourcePoint" />
+            <mxPoint x="500" y="210" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="510" y="210" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- 4. Self-Call detectBruteForce() -->
+        <mxCell id="msg_bf_call" value="detectBruteForce()" style="html=1;verticalAlign=bottom;endArrow=block;strokeColor=#000000;fontFamily=Times New Roman;fontSize=10;endFill=1;entryX=1;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="act_waf" target="act_waf_bf">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="500" y="220" as="sourcePoint" />
+            <mxPoint x="520" y="220" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="520" y="230" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- 4b. Self-Call return false -->
+        <mxCell id="msg_bf_ret" value="false" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;strokeColor=#000000;fontFamily=Times New Roman;fontSize=10;" edge="1" parent="1" source="act_waf_bf" target="act_waf">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="520" y="260" as="sourcePoint" />
+            <mxPoint x="500" y="260" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="510" y="260" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- 5. Self-Call detectMlAttack() -->
+        <mxCell id="msg_ml_call" value="detectMlAttack()" style="html=1;verticalAlign=bottom;endArrow=block;strokeColor=#000000;fontFamily=Times New Roman;fontSize=10;endFill=1;entryX=1;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="act_waf" target="act_waf_ml">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="500" y="270" as="sourcePoint" />
+            <mxPoint x="520" y="270" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="520" y="280" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- 5a. Call ML Inference API -->
+        <mxCell id="msg_predict" value="POST /predict (payload)" style="html=1;verticalAlign=bottom;endArrow=block;strokeColor=#000000;fontFamily=Times New Roman;fontSize=10;endFill=1;" edge="1" parent="1" source="act_waf_ml" target="act_ml">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="505" y="300" as="sourcePoint" />
+            <mxPoint x="700" y="300" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="600" y="300" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- 5b. Return from ML Inference API -->
+        <mxCell id="msg_predict_ret" value="JSON: {label: &quot;normal&quot;, confidence: 0.20}" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;strokeColor=#000000;fontFamily=Times New Roman;fontSize=10;" edge="1" parent="1" source="act_ml" target="act_waf_ml">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="700" y="340" as="sourcePoint" />
+            <mxPoint x="505" y="340" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="600" y="340" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- 5c. Self-Call return false -->
+        <mxCell id="msg_ml_ret" value="false" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;strokeColor=#000000;fontFamily=Times New Roman;fontSize=10;" edge="1" parent="1" source="act_waf_ml" target="act_waf">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="520" y="390" as="sourcePoint" />
+            <mxPoint x="500" y="390" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="510" y="390" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- 6. Return from WafEngine.run() -->
+        <mxCell id="msg_run_ret" value="false (tidak terdeteksi serangan)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;strokeColor=#000000;fontFamily=Times New Roman;fontSize=10;" edge="1" parent="1" source="act_waf" target="act_app">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="480" y="420" as="sourcePoint" />
+            <mxPoint x="295" y="420" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="390" y="420" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- 7. Aplikasi PHP returns HTTP 200 OK -->
+        <mxCell id="msg_ok" value="HTTP 200 OK (Response)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;strokeColor=#000000;fontFamily=Times New Roman;fontSize=10;" edge="1" parent="1" source="act_app" target="act_client">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="280" y="440" as="sourcePoint" />
+            <mxPoint x="115" y="440" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="200" y="440" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

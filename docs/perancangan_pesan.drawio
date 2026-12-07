@@ -1,0 +1,105 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Perancangan Pesan WAF" id="perancangan_pesan">
+    <mxGraphModel dx="1000" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="860" pageHeight="560">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        
+        <!-- LATAR BELAKANG CONTAINER -->
+        <mxCell id="bg_container" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e5e7eb;strokeColor=#000000;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="820" height="420" as="geometry"/>
+        </mxCell>
+        
+        <!-- ==================== BARIS 1 ==================== -->
+        <!-- P001: Dialog Logout -->
+        <mxCell id="box_p001" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="240" height="170" as="geometry"/>
+        </mxCell>
+        <mxCell id="lbl_p001" value="P001" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontFamily=Arial;fontColor=#666666;" vertex="1" parent="box_p001">
+          <mxGeometry x="10" y="5" width="40" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="txt_p001" value="Anda yakin ingin logout ?" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontFamily=Arial;fontColor=#000000;" vertex="1" parent="box_p001">
+          <mxGeometry x="20" y="40" width="200" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="btn_p001_no" value="Tidak" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e5e7eb;strokeColor=#000000;fontSize=11;fontFamily=Arial;" vertex="1" parent="box_p001">
+          <mxGeometry x="40" y="100" width="70" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="btn_p001_yes" value="Ya" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e5e7eb;strokeColor=#000000;fontSize=11;fontFamily=Arial;" vertex="1" parent="box_p001">
+          <mxGeometry x="130" y="100" width="70" height="25" as="geometry"/>
+        </mxCell>
+        
+        <!-- P002: Token CSRF Tidak Valid -->
+        <mxCell id="box_p002" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="300" y="40" width="240" height="170" as="geometry"/>
+        </mxCell>
+        <mxCell id="lbl_p002" value="P002" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontFamily=Arial;fontColor=#666666;" vertex="1" parent="box_p002">
+          <mxGeometry x="10" y="5" width="40" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="img_p002" value="" style="shape=mxgraph.bpmn.error;fillColor=none;strokeColor=#000000;strokeWidth=1.5;" vertex="1" parent="box_p002">
+          <mxGeometry x="100" y="35" width="40" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="txt_p002" value="Akses Ditolak!&#10;Token CSRF Tidak Valid" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontFamily=Arial;fontColor=#000000;" vertex="1" parent="box_p002">
+          <mxGeometry x="20" y="90" width="200" height="45" as="geometry"/>
+        </mxCell>
+        
+        <!-- P003: Login Gagal -->
+        <mxCell id="box_p003" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="560" y="40" width="240" height="170" as="geometry"/>
+        </mxCell>
+        <mxCell id="lbl_p003" value="P003" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontFamily=Arial;fontColor=#666666;" vertex="1" parent="box_p003">
+          <mxGeometry x="10" y="5" width="40" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="img_p003" value="" style="shape=mxgraph.bpmn.error;fillColor=none;strokeColor=#000000;strokeWidth=1.5;" vertex="1" parent="box_p003">
+          <mxGeometry x="100" y="35" width="40" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="txt_p003" value="Login Gagal!&#10;Username / Password Salah" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontFamily=Arial;fontColor=#000000;" vertex="1" parent="box_p003">
+          <mxGeometry x="20" y="90" width="200" height="45" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== BARIS 2 ==================== -->
+        <!-- P004: IP Terblokir (Brute Force) -->
+        <mxCell id="box_p004" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="40" y="230" width="240" height="170" as="geometry"/>
+        </mxCell>
+        <mxCell id="lbl_p004" value="P004" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontFamily=Arial;fontColor=#666666;" vertex="1" parent="box_p004">
+          <mxGeometry x="10" y="5" width="40" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="img_p004" value="" style="shape=mxgraph.bpmn.error;fillColor=none;strokeColor=#000000;strokeWidth=1.5;" vertex="1" parent="box_p004">
+          <mxGeometry x="100" y="35" width="40" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="txt_p004" value="IP Terblokir!&#10;Terdeteksi Brute Force Login" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontFamily=Arial;fontColor=#000000;" vertex="1" parent="box_p004">
+          <mxGeometry x="20" y="90" width="200" height="45" as="geometry"/>
+        </mxCell>
+        
+        <!-- P005: Serangan Terdeteksi WAF (ML Block) -->
+        <mxCell id="box_p005" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="300" y="230" width="240" height="170" as="geometry"/>
+        </mxCell>
+        <mxCell id="lbl_p005" value="P005" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontFamily=Arial;fontColor=#666666;" vertex="1" parent="box_p005">
+          <mxGeometry x="10" y="5" width="40" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="img_p005" value="" style="shape=mxgraph.bpmn.error;fillColor=none;strokeColor=#000000;strokeWidth=1.5;" vertex="1" parent="box_p005">
+          <mxGeometry x="100" y="35" width="40" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="txt_p005" value="Permintaan Ditolak!&#10;Terdeteksi Payload Serangan" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontFamily=Arial;fontColor=#000000;" vertex="1" parent="box_p005">
+          <mxGeometry x="20" y="90" width="200" height="45" as="geometry"/>
+        </mxCell>
+        
+        <!-- P006: ML Engine Timeout Bypass (Fail Open) -->
+        <mxCell id="box_p006" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="560" y="230" width="240" height="170" as="geometry"/>
+        </mxCell>
+        <mxCell id="lbl_p006" value="P006" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontFamily=Arial;fontColor=#666666;" vertex="1" parent="box_p006">
+          <mxGeometry x="10" y="5" width="40" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="img_p006" value="" style="shape=mxgraph.bpmn.error;fillColor=none;strokeColor=#000000;strokeWidth=1.5;" vertex="1" parent="box_p006">
+          <mxGeometry x="100" y="35" width="40" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="txt_p006" value="Koneksi ML Server Gagal!&#10;Mode Bypass Fail-Open Aktif" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontFamily=Arial;fontColor=#000000;" vertex="1" parent="box_p006">
+          <mxGeometry x="20" y="90" width="200" height="45" as="geometry"/>
+        </mxCell>
+        
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

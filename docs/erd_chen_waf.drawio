@@ -1,0 +1,133 @@
+<mxfile host="Electron" modified="2026-07-15T00:00:00.000Z" agent="5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/21.6.8 Chrome/114.0.5735.289 Electron/25.8.4 Safari/537.36" version="21.6.8" type="device">
+  <diagram id="diagram_erd" name="Entity Relationship Diagram (ERD)">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- Judul Diagram -->
+        <mxCell id="title" value="Entity Relationship Diagram (ERD) Sistem WAF" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14;fontStyle=1;fontFamily=Times New Roman;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="180" y="10" width="460" height="30" as="geometry" />
+        </mxCell>
+        
+        <!-- ==================== ENTITAS 1: Users (Kiri Atas) ==================== -->
+        <mxCell id="ent_users" value="Users" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;rounded=0;fontSize=12;fontStyle=1;strokeColor=#000000;fillColor=#ffffff;fontFamily=Times New Roman;fontColor=#000000;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="60" y="100" width="180" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="u_pk" value="PK  | user_id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontStyle=1;" vertex="1" parent="ent_users">
+          <mxGeometry y="30" width="180" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="u_sep" value="" style="line;strokeColor=#000000;strokeWidth=1;align=center;" vertex="1" parent="ent_users">
+          <mxGeometry y="56" width="180" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="u_username" value="      username" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Times New Roman;" vertex="1" parent="ent_users">
+          <mxGeometry y="64" width="180" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="u_email" value="      email" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Times New Roman;" vertex="1" parent="ent_users">
+          <mxGeometry y="88" width="180" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="u_role" value="      role" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Times New Roman;" vertex="1" parent="ent_users">
+          <mxGeometry y="112" width="180" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="u_created" value="      created_at" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Times New Roman;" vertex="1" parent="ent_users">
+          <mxGeometry y="136" width="180" height="24" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== RELASI DIAMOND: Mencatat (Tengah) ==================== -->
+        <mxCell id="rel_mencatat" value="Mencatat" style="rhombus;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontFamily=Times New Roman;fontColor=#000000;align=center;verticalAlign=middle;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="300" y="150" width="100" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== ENTITAS 2: Waf_Logs (Tengah Kanan) ==================== -->
+        <mxCell id="ent_logs" value="Waf_Logs" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;rounded=0;fontSize=12;fontStyle=1;strokeColor=#000000;fillColor=#ffffff;fontFamily=Times New Roman;fontColor=#000000;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="460" y="60" width="220" height="326" as="geometry" />
+        </mxCell>
+        <mxCell id="l_pk" value="PK  | log_id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontStyle=1;" vertex="1" parent="ent_logs">
+          <mxGeometry y="30" width="220" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="l_fk" value="FK  | user_id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontStyle=2;" vertex="1" parent="ent_logs">
+          <mxGeometry y="56" width="220" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="l_sep" value="" style="line;strokeColor=#000000;strokeWidth=1;align=center;" vertex="1" parent="ent_logs">
+          <mxGeometry y="82" width="220" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="l_ip" value="      ip_address" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Times New Roman;" vertex="1" parent="ent_logs">
+          <mxGeometry y="90" width="220" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="l_method" value="      request_method" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Times New Roman;" vertex="1" parent="ent_logs">
+          <mxGeometry y="114" width="220" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="l_uri" value="      request_uri" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Times New Roman;" vertex="1" parent="ent_logs">
+          <mxGeometry y="138" width="220" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="l_payload" value="      payload" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Times New Roman;" vertex="1" parent="ent_logs">
+          <mxGeometry y="162" width="220" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="l_class" value="      classification" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Times New Roman;" vertex="1" parent="ent_logs">
+          <mxGeometry y="186" width="220" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="l_type" value="      attack_type" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Times New Roman;" vertex="1" parent="ent_logs">
+          <mxGeometry y="210" width="220" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="l_conf" value="      confidence_score" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Times New Roman;" vertex="1" parent="ent_logs">
+          <mxGeometry y="234" width="220" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="l_action" value="      action_taken" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Times New Roman;" vertex="1" parent="ent_logs">
+          <mxGeometry y="258" width="220" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="l_ua" value="      user_agent" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Times New Roman;" vertex="1" parent="ent_logs">
+          <mxGeometry y="282" width="220" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="l_created" value="      created_at" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Times New Roman;" vertex="1" parent="ent_logs">
+          <mxGeometry y="306" width="220" height="24" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== ENTITAS 3: Waf_Blocked_Ips (Bawah Kanan Terpisah) ==================== -->
+        <mxCell id="ent_blocked" value="Waf_Blocked_Ips" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;rounded=0;fontSize=12;fontStyle=1;strokeColor=#000000;fillColor=#ffffff;fontFamily=Times New Roman;fontColor=#000000;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="460" y="440" width="220" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="b_pk" value="PK  | block_id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Times New Roman;fontStyle=1;" vertex="1" parent="ent_blocked">
+          <mxGeometry y="30" width="220" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="b_sep" value="" style="line;strokeColor=#000000;strokeWidth=1;align=center;" vertex="1" parent="ent_blocked">
+          <mxGeometry y="56" width="220" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="b_ip" value="      ip_address" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Times New Roman;" vertex="1" parent="ent_blocked">
+          <mxGeometry y="64" width="220" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="b_reason" value="      reason" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Times New Roman;" vertex="1" parent="ent_blocked">
+          <mxGeometry y="88" width="220" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="b_blocked_at" value="      blocked_at" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Times New Roman;" vertex="1" parent="ent_blocked">
+          <mxGeometry y="112" width="220" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="b_expires_at" value="      expires_at" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Times New Roman;" vertex="1" parent="ent_blocked">
+          <mxGeometry y="136" width="220" height="24" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== GARIS HUBUNG ERD DENGAN KARDINALITAS ==================== -->
+        
+        <!-- Garis dari Users ke Relasi "Mencatat" -->
+        <mxCell id="line_users_rel" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="u_pk" target="rel_mencatat">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Label Kardinalitas 1 dekat Users -->
+        <mxCell id="lbl_card_1" value="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="250" y="120" width="20" height="20" as="geometry" />
+        </mxCell>
+        
+        <!-- Garis dari Relasi "Mencatat" ke Waf_Logs -->
+        <mxCell id="line_rel_logs" value="" style="endArrow=none;html=1;strokeColor=#000000;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="rel_mencatat" target="l_fk">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Label Kardinalitas N dekat Waf_Logs -->
+        <mxCell id="lbl_card_n" value="N" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="430" y="90" width="20" height="20" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,240 @@
+<mxfile host="Electron" modified="2026-07-15T00:00:00.000Z" agent="5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/21.6.8 Chrome/114.0.5735.289 Electron/25.8.4 Safari/537.36" version="21.6.8" type="device">
+  <diagram id="diagram_bruteforce" name="Brute Force Protection Sequence">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- Judul Diagram -->
+        <mxCell id="title" value="Sequence Diagram - Skenario &quot;Pembatasan Percobaan Login (Brute Force Protection)&quot;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14;fontStyle=1;fontFamily=Times New Roman;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="300" y="10" width="550" height="30" as="geometry" />
+        </mxCell>
+        
+        <!-- Lifeline 1: Client -->
+        <mxCell id="ll_client" value="Client" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;elbowEdgeStyle&quot;,&quot;elbow&quot;:&quot;vertical&quot;,&quot;curved&quot;:0,&quot;rounded&quot;:0};strokeColor=#000000;fillColor=#ffffff;fontFamily=Times New Roman;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="60" y="60" width="100" height="540" as="geometry" />
+        </mxCell>
+        <mxCell id="act_client" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;strokeColor=#000000;fillColor=#ffffff;" vertex="1" parent="ll_client">
+          <mxGeometry x="45" y="70" width="10" height="440" as="geometry" />
+        </mxCell>
+        
+        <!-- Lifeline 2: Aplikasi PHP -->
+        <mxCell id="ll_app" value="Aplikasi PHP" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;elbowEdgeStyle&quot;,&quot;elbow&quot;:&quot;vertical&quot;,&quot;curved&quot;:0,&quot;rounded&quot;:0};strokeColor=#000000;fillColor=#ffffff;fontFamily=Times New Roman;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="220" y="60" width="100" height="540" as="geometry" />
+        </mxCell>
+        <mxCell id="act_app" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;strokeColor=#000000;fillColor=#ffffff;" vertex="1" parent="ll_app">
+          <mxGeometry x="45" y="70" width="10" height="430" as="geometry" />
+        </mxCell>
+        
+        <!-- Lifeline 3: WafEngine -->
+        <mxCell id="ll_waf" value="WafEngine" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;elbowEdgeStyle&quot;,&quot;elbow&quot;:&quot;vertical&quot;,&quot;curved&quot;:0,&quot;rounded&quot;:0};strokeColor=#000000;fillColor=#ffffff;fontFamily=Times New Roman;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="380" y="60" width="100" height="540" as="geometry" />
+        </mxCell>
+        <mxCell id="act_waf" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;strokeColor=#000000;fillColor=#ffffff;" vertex="1" parent="ll_waf">
+          <mxGeometry x="45" y="90" width="10" height="360" as="geometry" />
+        </mxCell>
+        
+        <!-- Lifeline 4: IpBlocker -->
+        <mxCell id="ll_blocker" value="IpBlocker" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;elbowEdgeStyle&quot;,&quot;elbow&quot;:&quot;vertical&quot;,&quot;curved&quot;:0,&quot;rounded&quot;:0};strokeColor=#000000;fillColor=#ffffff;fontFamily=Times New Roman;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="540" y="60" width="120" height="540" as="geometry" />
+        </mxCell>
+        <mxCell id="act_blocker" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;strokeColor=#000000;fillColor=#ffffff;" vertex="1" parent="ll_blocker">
+          <mxGeometry x="55" y="140" width="10" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="act_blocker_write" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;strokeColor=#000000;fillColor=#ffffff;" vertex="1" parent="ll_blocker">
+          <mxGeometry x="55" y="380" width="10" height="40" as="geometry" />
+        </mxCell>
+        
+        <!-- Lifeline 5: DatabaseLogger -->
+        <mxCell id="ll_logger" value="DatabaseLogger" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;elbowEdgeStyle&quot;,&quot;elbow&quot;:&quot;vertical&quot;,&quot;curved&quot;:0,&quot;rounded&quot;:0};strokeColor=#000000;fillColor=#ffffff;fontFamily=Times New Roman;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="720" y="60" width="120" height="540" as="geometry" />
+        </mxCell>
+        <mxCell id="act_logger" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;strokeColor=#000000;fillColor=#ffffff;" vertex="1" parent="ll_logger">
+          <mxGeometry x="55" y="460" width="10" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Lifeline 6: WafLogEntry (Dibuat secara dinamis) -->
+        <mxCell id="ll_entry" value="WafLogEntry" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;elbowEdgeStyle&quot;,&quot;elbow&quot;:&quot;vertical&quot;,&quot;curved&quot;:0,&quot;rounded&quot;:0};strokeColor=#000000;fillColor=#ffffff;fontFamily=Times New Roman;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="900" y="370" width="100" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="act_entry" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;strokeColor=#000000;fillColor=#ffffff;" vertex="1" parent="ll_entry">
+          <mxGeometry x="45" y="10" width="10" height="30" as="geometry" />
+        </mxCell>
+        
+        <!-- Stacked Activation Box for detectBruteForce Self-Call -->
+        <mxCell id="act_waf_bf" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;strokeColor=#000000;fillColor=#ffffff;" vertex="1" parent="ll_waf">
+          <mxGeometry x="50" y="110" width="10" height="110" as="geometry" />
+        </mxCell>
+
+        <!-- Alt Frame for rate limiting branching -->
+        <mxCell id="frame_alt" value="alt [IP Belum Diblokir &amp; Di bawah Limit]" style="shape=umlFrame;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=none;fontFamily=Times New Roman;fontColor=#000000;align=left;verticalAlign=top;spacingLeft=10;spacingTop=5;pointerEvents=0;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="50" y="240" width="970" height="290" as="geometry" />
+        </mxCell>
+        
+        <!-- Dashed Separator Line in Alt Frame -->
+        <mxCell id="frame_sep" value="[IP Terblokir / Melewati Limit]" style="line;strokeColor=#000000;strokeWidth=1;dashed=1;opacity=80;fontFamily=Times New Roman;fontColor=#000000;align=left;spacingLeft=10;verticalAlign=bottom;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="50" y="355" width="970" height="10" as="geometry" />
+        </mxCell>
+
+        <!-- Messages / Arrows -->
+        
+        <!-- 1. Client to Aplikasi PHP: HTTP POST Login -->
+        <mxCell id="msg_req" value="HTTP POST Request (Login)" style="html=1;verticalAlign=bottom;endArrow=block;strokeColor=#000000;fontFamily=Times New Roman;fontSize=10;endFill=1;" edge="1" parent="1" source="act_client" target="act_app">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="115" y="120" as="sourcePoint" />
+            <mxPoint x="260" y="120" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="190" y="120" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- 2. Aplikasi PHP to WafEngine: run() -->
+        <mxCell id="msg_run" value="WafEngine.run()" style="html=1;verticalAlign=bottom;endArrow=block;strokeColor=#000000;fontFamily=Times New Roman;fontSize=10;endFill=1;" edge="1" parent="1" source="act_app" target="act_waf">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="275" y="140" as="sourcePoint" />
+            <mxPoint x="420" y="140" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="350" y="140" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- 3. Self-Call detectBruteForce() -->
+        <mxCell id="msg_bf_call" value="detectBruteForce()" style="html=1;verticalAlign=bottom;endArrow=block;strokeColor=#000000;fontFamily=Times New Roman;fontSize=10;endFill=1;entryX=1;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="act_waf" target="act_waf_bf">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="460" y="160" as="sourcePoint" />
+            <mxPoint x="480" y="160" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="480" y="170" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- 3a. WafEngine calls IpBlocker.isBlocked() -->
+        <mxCell id="msg_check" value="isBlocked(ipAddress)" style="html=1;verticalAlign=bottom;endArrow=block;strokeColor=#000000;fontFamily=Times New Roman;fontSize=10;endFill=1;" edge="1" parent="1" source="act_waf_bf" target="act_blocker">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="465" y="190" as="sourcePoint" />
+            <mxPoint x="590" y="190" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="520" y="190" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_check_ret" value="returns boolean" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;strokeColor=#000000;fontFamily=Times New Roman;fontSize=10;" edge="1" parent="1" source="act_blocker" target="act_waf_bf">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="590" y="210" as="sourcePoint" />
+            <mxPoint x="465" y="210" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="520" y="210" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_bf_ret" value="returns boolean" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;strokeColor=#000000;fontFamily=Times New Roman;fontSize=10;" edge="1" parent="1" source="act_waf_bf" target="act_waf">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="480" y="230" as="sourcePoint" />
+            <mxPoint x="460" y="230" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="470" y="230" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- [Alt Branch 1: Allowed Request] -->
+        <!-- WafEngine returns false -->
+        <mxCell id="msg_ret_valid" value="false (tidak memblokir)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;strokeColor=#000000;fontFamily=Times New Roman;fontSize=10;" edge="1" parent="1" source="act_waf" target="act_app">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="420" y="270" as="sourcePoint" />
+            <mxPoint x="275" y="270" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="350" y="270" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <!-- Aplikasi PHP processes and returns response -->
+        <mxCell id="msg_ok" value="HTTP 200 OK (Response Login)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;strokeColor=#000000;fontFamily=Times New Roman;fontSize=10;" edge="1" parent="1" source="act_app" target="act_client">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="260" y="310" as="sourcePoint" />
+            <mxPoint x="115" y="310" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="190" y="310" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- [Alt Branch 2: Blocked Request] -->
+        <!-- WafEngine calls IpBlocker.blockIp() -->
+        <mxCell id="msg_block" value="blockIp(ipAddress, reason, duration)" style="html=1;verticalAlign=bottom;endArrow=block;strokeColor=#000000;fontFamily=Times New Roman;fontSize=10;endFill=1;" edge="1" parent="1" source="act_waf" target="act_blocker_write">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="420" y="390" as="sourcePoint" />
+            <mxPoint x="590" y="390" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="500" y="390" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_block_ret" value="returns success" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;strokeColor=#000000;fontFamily=Times New Roman;fontSize=10;" edge="1" parent="1" source="act_blocker_write" target="act_waf">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="590" y="415" as="sourcePoint" />
+            <mxPoint x="420" y="415" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="500" y="415" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Instansiasi WafLogEntry -->
+        <mxCell id="msg_create" value="new WafLogEntry(data)" style="html=1;verticalAlign=bottom;endArrow=block;strokeColor=#000000;fontFamily=Times New Roman;fontSize=10;endFill=1;" edge="1" parent="1" source="act_waf" target="ll_entry">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="420" y="435" as="sourcePoint" />
+            <mxPoint x="890" y="435" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="650" y="435" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_create_ret" value="entry" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;strokeColor=#000000;fontFamily=Times New Roman;fontSize=10;" edge="1" parent="1" source="act_entry" target="act_waf">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="890" y="465" as="sourcePoint" />
+            <mxPoint x="420" y="465" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="650" y="465" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Logging to DatabaseLogger -->
+        <mxCell id="msg_log" value="log(entry)" style="html=1;verticalAlign=bottom;endArrow=block;strokeColor=#000000;fontFamily=Times New Roman;fontSize=10;endFill=1;" edge="1" parent="1" source="act_waf" target="act_logger">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="420" y="485" as="sourcePoint" />
+            <mxPoint x="770" y="485" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="600" y="485" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_log_ret" value="void" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;strokeColor=#000000;fontFamily=Times New Roman;fontSize=10;" edge="1" parent="1" source="act_logger" target="act_waf">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="770" y="510" as="sourcePoint" />
+            <mxPoint x="420" y="510" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="600" y="510" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Return HTTP 403 Forbidden to Client -->
+        <mxCell id="msg_forbidden" value="HTTP 403 Forbidden (Response)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;strokeColor=#000000;fontFamily=Times New Roman;fontSize=10;" edge="1" parent="1" source="act_waf" target="act_client">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="420" y="540" as="sourcePoint" />
+            <mxPoint x="115" y="540" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="260" y="540" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

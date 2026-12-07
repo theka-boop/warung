@@ -1,0 +1,119 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Perancangan Jaringan Semantik" id="jaringan_semantik">
+    <mxGraphModel dx="1000" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="800" pageHeight="600">
+      <root>
+        <!-- Standard Draw.io nodes -->
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        
+        <!-- NODES (CIRCLES) -->
+        <!-- T003 (Center) -->
+        <mxCell id="node_t003" value="T003" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Arial;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="200" width="60" height="60" as="geometry"/>
+        </mxCell>
+        
+        <!-- T001 (Left) -->
+        <mxCell id="node_t001" value="T001" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Arial;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="150" y="200" width="60" height="60" as="geometry"/>
+        </mxCell>
+        
+        <!-- T002 (Bottom Left of T001) -->
+        <mxCell id="node_t002" value="T002" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Arial;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="150" y="320" width="60" height="60" as="geometry"/>
+        </mxCell>
+        
+        <!-- T007 (Top) -->
+        <mxCell id="node_t007_top" value="T007" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Arial;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="60" width="60" height="60" as="geometry"/>
+        </mxCell>
+        
+        <!-- T005 (Top Right) -->
+        <mxCell id="node_t005" value="T005" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Arial;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="430" y="100" width="60" height="60" as="geometry"/>
+        </mxCell>
+        
+        <!-- T004 (Right) -->
+        <mxCell id="node_t004" value="T004" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Arial;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="480" y="200" width="60" height="60" as="geometry"/>
+        </mxCell>
+        
+        <!-- T008 (Bottom Right) -->
+        <mxCell id="node_t008" value="T008" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Arial;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="430" y="300" width="60" height="60" as="geometry"/>
+        </mxCell>
+        
+        <!-- T006 (Bottom) -->
+        <mxCell id="node_t006" value="T006" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Arial;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="320" width="60" height="60" as="geometry"/>
+        </mxCell>
+        
+        <!-- T007 (Bottom Left of T003) -->
+        <mxCell id="node_t007_bot" value="T007" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Arial;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="200" y="320" width="60" height="60" as="geometry"/>
+        </mxCell>
+        
+        <!-- EDGES (CONNECTIONS WITH DOUBLE ARROWS) -->
+        <!-- T001 <-> T002 -->
+        <mxCell id="edge_t001_t002" value="" style="endArrow=classic;startArrow=classic;html=1;strokeColor=#000000;strokeWidth=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;" edge="1" parent="1" source="node_t001" target="node_t002">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <!-- T001 <-> T003 -->
+        <mxCell id="edge_t001_t003" value="" style="endArrow=classic;startArrow=classic;html=1;strokeColor=#000000;strokeWidth=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;rounded=0;" edge="1" parent="1" source="node_t001" target="node_t003">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <!-- T003 <-> T007 (Top) -->
+        <mxCell id="edge_t003_t007_top" value="" style="endArrow=classic;startArrow=classic;html=1;strokeColor=#000000;strokeWidth=1;exitX=0.5;exitY=0;entryX=0.5;entryY=1;rounded=0;" edge="1" parent="1" source="node_t003" target="node_t007_top">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <!-- T003 <-> T005 -->
+        <mxCell id="edge_t003_t005" value="" style="endArrow=classic;startArrow=classic;html=1;strokeColor=#000000;strokeWidth=1;exitX=1;exitY=0;entryX=0;entryY=1;rounded=0;" edge="1" parent="1" source="node_t003" target="node_t005">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <!-- T003 <-> T004 -->
+        <mxCell id="edge_t003_t004" value="" style="endArrow=classic;startArrow=classic;html=1;strokeColor=#000000;strokeWidth=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;rounded=0;" edge="1" parent="1" source="node_t003" target="node_t004">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <!-- T003 <-> T008 -->
+        <mxCell id="edge_t003_t008" value="" style="endArrow=classic;startArrow=classic;html=1;strokeColor=#000000;strokeWidth=1;exitX=1;exitY=1;entryX=0;entryY=0;rounded=0;" edge="1" parent="1" source="node_t003" target="node_t008">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <!-- T003 <-> T006 -->
+        <mxCell id="edge_t003_t006" value="" style="endArrow=classic;startArrow=classic;html=1;strokeColor=#000000;strokeWidth=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;" edge="1" parent="1" source="node_t003" target="node_t006">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <!-- T003 <-> T007 (Bottom) -->
+        <mxCell id="edge_t003_t007_bot" value="" style="endArrow=classic;startArrow=classic;html=1;strokeColor=#000000;strokeWidth=1;exitX=0;exitY=1;entryX=1;entryY=0;rounded=0;" edge="1" parent="1" source="node_t003" target="node_t007_bot">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <!-- T007 (Top) <-> T005 -->
+        <mxCell id="edge_t007_top_t005" value="" style="endArrow=classic;startArrow=classic;html=1;strokeColor=#000000;strokeWidth=1;exitX=1;exitY=0.5;entryX=0;entryY=0;rounded=0;" edge="1" parent="1" source="node_t007_top" target="node_t005">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <!-- T007 (Bottom) <-> T006 -->
+        <mxCell id="edge_t007_bot_t006" value="" style="endArrow=classic;startArrow=classic;html=1;strokeColor=#000000;strokeWidth=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;rounded=0;" edge="1" parent="1" source="node_t007_bot" target="node_t006">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <!-- T008 <-> T004 -->
+        <mxCell id="edge_t008_t004" value="" style="endArrow=classic;startArrow=classic;html=1;strokeColor=#000000;strokeWidth=1;exitX=0.5;exitY=0;entryX=0.5;entryY=1;rounded=0;" edge="1" parent="1" source="node_t008" target="node_t004">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <!-- T008 <-> T006 -->
+        <mxCell id="edge_t008_t006" value="" style="endArrow=classic;startArrow=classic;html=1;strokeColor=#000000;strokeWidth=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;rounded=0;" edge="1" parent="1" source="node_t008" target="node_t006">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

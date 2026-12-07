@@ -1,0 +1,279 @@
+<mxfile host="app.diagrams.net" modified="2026-06-17T02:00:00.000Z" agent="5.0" version="21.0.0" etag="WafArchitectureUMLAndInfraUpdated" type="device">
+  
+  <!-- ==================== PAGE 1: DEPLOYMENT DIAGRAM (UML) ==================== -->
+  <diagram name="Arsitektur WAF (UML Deployment)" id="waf-architecture-actual-uml">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- NODE: CLIENT PC -->
+        <mxCell id="node_client" value="&lt;div style=&quot;margin-top: 15px;&quot;&gt;&amp;lt;&amp;lt;device&amp;gt;&amp;gt;&lt;/div&gt;&lt;b&gt;Client Workstation&lt;/b&gt;&lt;div&gt;(User &amp;amp; Admin PC)&lt;/div&gt;" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;fillColor=#f8fafc;strokeColor=#cbd5e1;strokeWidth=2;align=center;verticalAlign=top;fontColor=#1e293b;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="220" height="200" as="geometry" />
+        </mxCell>
+        
+        <!-- Artifact: Browser -->
+        <mxCell id="art_browser" value="&lt;div&gt;&amp;lt;&amp;lt;artifact&amp;gt;&amp;gt;&lt;/div&gt;&lt;b&gt;Web Browser&lt;/b&gt;&lt;div&gt;(Chrome/Firefox)&lt;/div&gt;" style="shape=note;whiteSpace=wrap;html=1;size=12;fillColor=#ffffff;strokeColor=#475569;fontColor=#334155;align=center;" vertex="1" parent="1">
+          <mxGeometry x="60" y="160" width="180" height="80" as="geometry" />
+        </mxCell>
+        
+        <!-- NODE: WEB SERVER -->
+        <mxCell id="node_web_server" value="&lt;div style=&quot;margin-top: 15px;&quot;&gt;&amp;lt;&amp;lt;execution environment&amp;gt;&amp;gt;&lt;/div&gt;&lt;b&gt;Apache Web Server&lt;/b&gt;&lt;div&gt;(PHP Runtime Engine)&lt;/div&gt;" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;fillColor=#f0f9ff;strokeColor=#0284c7;strokeWidth=2;align=center;verticalAlign=top;fontColor=#0369a1;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="340" y="80" width="400" height="530" as="geometry" />
+        </mxCell>
+        
+        <!-- Artifact: config.php -->
+        <mxCell id="art_config" value="&lt;div&gt;&amp;lt;&amp;lt;artifact&amp;gt;&amp;gt;&lt;/div&gt;&lt;b&gt;config.php&lt;/b&gt;&lt;div&gt;(Global Configuration)&lt;/div&gt;" style="shape=note;whiteSpace=wrap;html=1;size=12;fillColor=#ffffff;strokeColor=#0284c7;fontColor=#0369a1;" vertex="1" parent="1">
+          <mxGeometry x="360" y="160" width="160" height="70" as="geometry" />
+        </mxCell>
+        
+        <!-- Artifact: waf.php -->
+        <mxCell id="art_waf" value="&lt;div&gt;&amp;lt;&amp;lt;artifact&amp;gt;&amp;gt;&lt;/div&gt;&lt;b&gt;waf/waf.php&lt;/b&gt;&lt;div&gt;(Request Interceptor &amp;amp;&lt;br&gt;Decision Engine)&lt;/div&gt;" style="shape=note;whiteSpace=wrap;html=1;size=12;fillColor=#ffffff;strokeColor=#0284c7;fontColor=#0369a1;" vertex="1" parent="1">
+          <mxGeometry x="360" y="250" width="160" height="80" as="geometry" />
+        </mxCell>
+        
+        <!-- Artifact: rules.php -->
+        <mxCell id="art_rules" value="&lt;div&gt;&amp;lt;&amp;lt;artifact&amp;gt;&amp;gt;&lt;/div&gt;&lt;b&gt;csrf.php &amp;amp;&lt;br&gt;brute_force.php&lt;/b&gt;&lt;div&gt;(Rule-Based Checks)&lt;/div&gt;" style="shape=note;whiteSpace=wrap;html=1;size=12;fillColor=#ffffff;strokeColor=#0284c7;fontColor=#0369a1;" vertex="1" parent="1">
+          <mxGeometry x="360" y="350" width="160" height="85" as="geometry" />
+        </mxCell>
+        
+        <!-- Artifact: application core -->
+        <mxCell id="art_app" value="&lt;div&gt;&amp;lt;&amp;lt;artifact&amp;gt;&amp;gt;&lt;/div&gt;&lt;b&gt;Aplikasi Warung&lt;/b&gt;&lt;div&gt;(login.php, katalog.php, pakasir_webhook.php)&lt;/div&gt;" style="shape=note;whiteSpace=wrap;html=1;size=12;fillColor=#ffffff;strokeColor=#0284c7;fontColor=#0369a1;" vertex="1" parent="1">
+          <mxGeometry x="360" y="460" width="160" height="90" as="geometry" />
+        </mxCell>
+        
+        <!-- Artifact: waf_monitor.php -->
+        <mxCell id="art_dashboard" value="&lt;div&gt;&amp;lt;&amp;lt;artifact&amp;gt;&amp;gt;&lt;/div&gt;&lt;b&gt;waf_monitor.php&lt;/b&gt;&lt;div&gt;(WAF Monitor Dashboard)&lt;/div&gt;" style="shape=note;whiteSpace=wrap;html=1;size=12;fillColor=#ffffff;strokeColor=#0284c7;fontColor=#0369a1;" vertex="1" parent="1">
+          <mxGeometry x="550" y="160" width="170" height="70" as="geometry" />
+        </mxCell>
+        
+        <!-- Artifact: logs -->
+        <mxCell id="art_logs" value="&lt;div&gt;&amp;lt;&amp;lt;artifact&amp;gt;&amp;gt;&lt;/div&gt;&lt;b&gt;Logs (Local Files)&lt;/b&gt;&lt;div&gt;- waf.log&lt;br&gt;- payment_security.log&lt;/div&gt;" style="shape=note;whiteSpace=wrap;html=1;size=12;fillColor=#fff5f5;strokeColor=#fa5252;fontColor=#c92a2a;" vertex="1" parent="1">
+          <mxGeometry x="550" y="250" width="170" height="80" as="geometry" />
+        </mxCell>
+        
+        <!-- NODE: ML SERVER -->
+        <mxCell id="node_ml_server" value="&lt;div style=&quot;margin-top: 15px;&quot;&gt;&amp;lt;&amp;lt;device&amp;gt;&amp;gt;&lt;/div&gt;&lt;b&gt;ML Inference Server&lt;/b&gt;&lt;div&gt;(Python Engine - 127.0.0.1:5000)&lt;/div&gt;" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;fillColor=#f0fdf4;strokeColor=#16a34a;strokeWidth=2;align=center;verticalAlign=top;fontColor=#15803d;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="810" y="80" width="310" height="280" as="geometry" />
+        </mxCell>
+        
+        <!-- Artifact: app.py API -->
+        <mxCell id="art_ml_api" value="&lt;div&gt;&amp;lt;&amp;lt;artifact&amp;gt;&amp;gt;&lt;/div&gt;&lt;b&gt;app.py&lt;/b&gt;&lt;div&gt;(Flask REST API /predict)&lt;/div&gt;" style="shape=note;whiteSpace=wrap;html=1;size=12;fillColor=#ffffff;strokeColor=#16a34a;fontColor=#15803d;" vertex="1" parent="1">
+          <mxGeometry x="835" y="160" width="260" height="70" as="geometry" />
+        </mxCell>
+        
+        <!-- Artifact: svm_model.pkl -->
+        <mxCell id="art_ml_model" value="&lt;div&gt;&amp;lt;&amp;lt;artifact&amp;gt;&amp;gt;&lt;/div&gt;&lt;b&gt;Model ML &amp;amp; Vectorizer&lt;/b&gt;&lt;div&gt;- svm_model.pkl&lt;br&gt;- tfidf_vectorizer.pkl&lt;/div&gt;" style="shape=note;whiteSpace=wrap;html=1;size=12;fillColor=#ffffff;strokeColor=#16a34a;fontColor=#15803d;" vertex="1" parent="1">
+          <mxGeometry x="835" y="250" width="260" height="80" as="geometry" />
+        </mxCell>
+        
+        <!-- NODE: DB SERVER -->
+        <mxCell id="node_db_server" value="&lt;div style=&quot;margin-top: 15px;&quot;&gt;&amp;lt;&amp;lt;device&amp;gt;&amp;gt;&lt;/div&gt;&lt;b&gt;Database Server&lt;/b&gt;" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;fillColor=#f8fafc;strokeColor=#64748b;strokeWidth=2;align=center;verticalAlign=top;fontColor=#334155;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="810" y="390" width="310" height="220" as="geometry" />
+        </mxCell>
+        
+        <!-- Database schema -->
+        <mxCell id="art_db" value="&lt;b&gt;MySQL Database&lt;/b&gt;&lt;br&gt;(db_warung)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#ffffff;strokeColor=#64748b;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="870" y="470" width="190" height="90" as="geometry" />
+        </mxCell>
+        
+        <!-- CONNECTIONS -->
+        <mxCell id="path_client_web" value="&amp;lt;&amp;lt;HTTP / HTTPS&amp;gt;&amp;gt;" style="endArrow=none;html=1;rounded=0;strokeColor=#475569;strokeWidth=2;fontColor=#475569;fontSize=10;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" edge="1" parent="1" source="node_client" target="node_web_server">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="path_client_dashboard" value="Akses Monitoring" style="endArrow=classic;html=1;rounded=0;strokeColor=#fa5252;fontColor=#c92a2a;fontSize=10;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="art_browser" target="art_dashboard">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="150" y="310" />
+              <mxPoint x="310" y="310" />
+              <mxPoint x="310" y="60" />
+              <mxPoint x="635" y="60" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="path_web_ml" value="&amp;lt;&amp;lt;HTTP / JSON REST API&amp;gt;&amp;gt;&lt;br&gt;port 5000" style="endArrow=classic;startArrow=classic;html=1;rounded=0;strokeColor=#16a34a;strokeWidth=2;fontColor=#15803d;fontSize=10;labelBackgroundColor=#ffffff;exitX=1;exitY=0.4;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="node_web_server" target="node_ml_server">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="path_web_db" value="&amp;lt;&amp;lt;TCP / IP&amp;gt;&amp;gt;&lt;br&gt;MySQL port 3306" style="endArrow=classic;startArrow=classic;html=1;rounded=0;strokeColor=#475569;strokeWidth=2;fontColor=#334155;fontSize=10;labelBackgroundColor=#ffffff;exitX=1;exitY=0.8;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="node_web_server" target="node_db_server">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="dep_waf_logs" value="Menulis log (ML)" style="endArrow=classic;html=1;rounded=0;strokeColor=#fa5252;dashed=1;fontColor=#c92a2a;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="art_waf" target="art_logs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="dep_dashboard_logs" value="Membaca log" style="endArrow=classic;html=1;rounded=0;strokeColor=#475569;dashed=1;fontColor=#334155;fontSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="art_dashboard" target="art_logs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dep_waf_config" value="Membaca config" style="endArrow=classic;html=1;rounded=0;strokeColor=#0284c7;dashed=1;fontColor=#0369a1;fontSize=10;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="art_waf" target="art_config">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ADDED: WAF Engine to Rule-Based Checks dependency -->
+        <mxCell id="dep_waf_rules" value="Memanggil" style="endArrow=classic;html=1;rounded=0;strokeColor=#0284c7;dashed=1;fontColor=#0369a1;fontSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="art_waf" target="art_rules">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ADDED: Rule-Based Checks to Security Logs dependency -->
+        <mxCell id="dep_rules_logs" value="Menulis log (CSRF/BF)" style="endArrow=classic;html=1;rounded=0;strokeColor=#fa5252;dashed=1;fontColor=#c92a2a;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" edge="1" parent="1" source="art_rules" target="art_logs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ADDED: WAF Engine to Aplikasi Warung dependency -->
+        <mxCell id="dep_waf_app" value="Teruskan jika aman" style="endArrow=classic;html=1;rounded=0;strokeColor=#16a34a;dashed=1;fontColor=#15803d;fontSize=10;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="art_waf" target="art_app">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ADDED: ML API to ML Model dependency -->
+        <mxCell id="dep_ml_api_model" value="Memuat model" style="endArrow=classic;html=1;rounded=0;strokeColor=#16a34a;dashed=1;fontColor=#15803d;fontSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="art_ml_api" target="art_ml_model">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <!-- ==================== PAGE 2: INFRASTRUCTURE TOPOLOGY ==================== -->
+  <diagram name="Topologi Infrastruktur (Network)" id="waf-infrastructure-topology">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- ZONA 1: PUBLIC INTERNET (SWIMLANE) -->
+        <mxCell id="zone_public" value="Zona Publik (Internet)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#cbd5e1;strokeWidth=2;dashed=1;fontColor=#475569;fontStyle=1;startSize=35;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="220" height="460" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="infra_user" value="&lt;b&gt;Pengunjung Biasa&lt;/b&gt;&lt;div&gt;(Web Client HTTP/S)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#cbd5e1;fontColor=#334155;" vertex="1" parent="zone_public">
+          <mxGeometry x="30" y="80" width="160" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="infra_attacker" value="&lt;b&gt;Penyerang / Attacker&lt;/b&gt;&lt;div&gt;(SQLi, XSS, Brute force)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff5f5;strokeColor=#ffa8a8;fontColor=#c92a2a;" vertex="1" parent="zone_public">
+          <mxGeometry x="30" y="320" width="160" height="60" as="geometry" />
+        </mxCell>
+        
+        <!-- ZONA 2: DMZ / WEB ZONE (SWIMLANE) -->
+        <mxCell id="zone_dmz" value="Zona Web (DMZ / Protected Subnet)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#f0f9ff;strokeColor=#0284c7;strokeWidth=2;fontColor=#0369a1;fontStyle=1;startSize=35;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="360" y="80" width="340" height="460" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="infra_apache" value="&lt;b&gt;Apache Web Server (VM/Container)&lt;/b&gt;&lt;br&gt;IP: 192.168.10.15" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0284c7;align=center;verticalAlign=top;spacingTop=10;fontColor=#0369a1;fontStyle=1;" vertex="1" parent="zone_dmz">
+          <mxGeometry x="25" y="60" width="290" height="180" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="port_apache" value="Port HTTP: 80&lt;br&gt;Port HTTPS: 443" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0f9ff;strokeColor=#0284c7;fontSize=10;fontColor=#0369a1;" vertex="1" parent="infra_apache">
+          <mxGeometry x="20" y="100" width="110" height="50" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="php_hook" value="PHP Hook&lt;br&gt;&lt;b&gt;(config.php + WAF)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0f9ff;strokeColor=#0284c7;fontSize=10;fontColor=#0369a1;" vertex="1" parent="infra_apache">
+          <mxGeometry x="150" y="100" width="120" height="50" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="infra_logs" value="&lt;b&gt;Security Logs&lt;/b&gt;&lt;div&gt;(Local Storage)&lt;/div&gt;&lt;div style=&quot;font-size: 10px; color: #868e96;&quot;&gt;waf.log&lt;br&gt;payment_security.log&lt;/div&gt;" style="shape=note;whiteSpace=wrap;html=1;size=12;fillColor=#fff5f5;strokeColor=#fa5252;fontColor=#c92a2a;" vertex="1" parent="zone_dmz">
+          <mxGeometry x="25" y="270" width="135" height="80" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="infra_app" value="&lt;b&gt;Aplikasi Warung&lt;/b&gt;&lt;div style=&quot;font-size: 10px; color: #868e96;&quot;&gt;(PHP Source Code)&lt;/div&gt;" style="shape=note;whiteSpace=wrap;html=1;size=12;fillColor=#ffffff;strokeColor=#0284c7;fontColor=#0369a1;" vertex="1" parent="zone_dmz">
+          <mxGeometry x="180" y="270" width="135" height="80" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="infra_dashboard" value="&lt;b&gt;WAF Dashboard&lt;/b&gt;&lt;div style=&quot;font-size: 10px;&quot;&gt;waf_monitor.php&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0284c7;fontColor=#0369a1;" vertex="1" parent="zone_dmz">
+          <mxGeometry x="25" y="380" width="290" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- ZONA 3: SECURE PRIVATE BACKEND (SWIMLANE) -->
+        <mxCell id="zone_private" value="Zona Private (Internal Subnet / Local Only)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#f0fdf4;strokeColor=#16a34a;strokeWidth=2;dashed=1;fontColor=#15803d;fontStyle=1;startSize=35;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="800" y="80" width="330" height="460" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="infra_ml" value="&lt;b&gt;ML Inference Service (Flask/FastAPI)&lt;/b&gt;&lt;br&gt;IP: 127.0.0.1 (Local Binding)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#16a34a;align=center;verticalAlign=top;spacingTop=10;fontColor=#15803d;fontStyle=1;" vertex="1" parent="zone_private">
+          <mxGeometry x="25" y="60" width="280" height="150" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="port_ml" value="Port API: 5000&lt;br&gt;&lt;i&gt;(Blocked from WAN)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fdf4;strokeColor=#16a34a;fontSize=10;fontColor=#15803d;" vertex="1" parent="infra_ml">
+          <mxGeometry x="20" y="80" width="240" height="50" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="infra_db" value="&lt;b&gt;MySQL Database Server&lt;/b&gt;&lt;br&gt;IP: 127.0.0.1 (Local Binding)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;align=center;verticalAlign=top;spacingTop=10;fontColor=#334155;fontStyle=1;" vertex="1" parent="zone_private">
+          <mxGeometry x="25" y="270" width="280" height="150" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="port_db" value="Port MySQL: 3306&lt;br&gt;&lt;i&gt;(Blocked from WAN)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#64748b;fontSize=10;fontColor=#334155;" vertex="1" parent="infra_db">
+          <mxGeometry x="20" y="80" width="240" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- FIREWALL 1 (WAN / DMZ Boundary) -->
+        <mxCell id="fw_wan" value="E&lt;br&gt;x&lt;br&gt;t&lt;br&gt;e&lt;br&gt;r&lt;br&gt;n&lt;br&gt;a&lt;br&gt;l&lt;br&gt;&lt;br&gt;F&lt;br&gt;i&lt;br&gt;r&lt;br&gt;e&lt;br&gt;w&lt;br&gt;a&lt;br&gt;l&lt;br&gt;l" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe3e3;strokeColor=#fa5252;fontColor=#c92a2a;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=1;opacity=70;" vertex="1" parent="1">
+          <mxGeometry x="290" y="80" width="40" height="460" as="geometry" />
+        </mxCell>
+        
+        <!-- FIREWALL 2 (DMZ / Private Boundary) -->
+        <mxCell id="fw_lan" value="I&lt;br&gt;n&lt;br&gt;t&lt;br&gt;e&lt;br&gt;r&lt;br&gt;n&lt;br&gt;a&lt;br&gt;l&lt;br&gt;&lt;br&gt;F&lt;br&gt;i&lt;br&gt;r&lt;br&gt;e&lt;br&gt;w&lt;br&gt;a&lt;br&gt;l&lt;br&gt;l" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe3e3;strokeColor=#fa5252;fontColor=#c92a2a;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=1;opacity=70;" vertex="1" parent="1">
+          <mxGeometry x="730" y="80" width="40" height="460" as="geometry" />
+        </mxCell>
+
+        <!-- NET CONNECTIONS -->
+        <!-- User to Firewall (WAN) -->
+        <mxCell id="net_user_fw" value="Internet Traffic" style="endArrow=classic;html=1;rounded=0;strokeColor=#475569;strokeWidth=2;fontColor=#475569;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.217;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="infra_user" target="fw_wan">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Attacker to Firewall (WAN) -->
+        <mxCell id="net_attacker_fw" value="Malicious Payload" style="endArrow=classic;html=1;rounded=0;strokeColor=#fa5252;strokeWidth=2;fontColor=#c92a2a;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.739;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="infra_attacker" target="fw_wan">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Firewall to Apache Server -->
+        <mxCell id="net_fw_apache" value="Allow Port 80/443" style="endArrow=classic;html=1;rounded=0;strokeColor=#0284c7;strokeWidth=2;fontColor=#0369a1;fontSize=10;exitX=1;exitY=0.217;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="fw_wan" target="port_apache">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Blocked attacker on WAN Firewall -->
+        <mxCell id="net_fw_block" value="BLOCK (CSRF/Rate Limit/ML)" style="endArrow=none;html=1;rounded=0;strokeColor=#fa5252;strokeWidth=3;fontColor=#c92a2a;fontSize=9;exitX=1;exitY=0.739;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" parent="1" source="fw_wan">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="340" y="420" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- WAF PHP Hook to Internal Firewall -->
+        <mxCell id="net_php_fw" value="cURL REST Request" style="endArrow=classic;html=1;rounded=0;strokeColor=#0284c7;strokeWidth=2;fontColor=#0369a1;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.217;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="php_hook" target="fw_lan">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Internal Firewall to ML Port 5000 -->
+        <mxCell id="net_fw_ml" value="Allowed Internally" style="endArrow=classic;html=1;rounded=0;strokeColor=#16a34a;strokeWidth=2;fontColor=#15803d;fontSize=10;exitX=1;exitY=0.217;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="fw_lan" target="port_ml">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- App connection to DB Port 3306 -->
+        <mxCell id="net_app_fw" value="Database query" style="endArrow=classic;html=1;rounded=0;strokeColor=#475569;strokeWidth=2;fontColor=#334155;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.739;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="infra_app" target="fw_lan">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Internal Firewall to DB Port 3306 -->
+        <mxCell id="net_fw_db" value="Allowed Internally" style="endArrow=classic;html=1;rounded=0;strokeColor=#475569;strokeWidth=2;fontColor=#334155;fontSize=10;exitX=1;exitY=0.739;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="fw_lan" target="port_db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Admin Access to WAF Dashboard (Via Port 80/443 authenticated session) -->
+        <mxCell id="net_admin_dashboard" value="Akses Dash (Admin Only)" style="endArrow=classic;html=1;rounded=0;strokeColor=#0284c7;fontColor=#0369a1;fontSize=10;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="infra_user" target="infra_dashboard">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="120" y="50" />
+              <mxPoint x="530" y="50" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Dashboard reading logs internally -->
+        <mxCell id="net_dashboard_read" style="endArrow=classic;html=1;rounded=0;strokeColor=#475569;dashed=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="infra_dashboard" target="infra_logs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

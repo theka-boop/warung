@@ -1,0 +1,138 @@
+<mxfile host="app.diagrams.net" modified="2026-08-06T18:30:00.000Z" agent="Antigravity" version="21.0.0" type="device">
+  <diagram name="Class Diagram WAF Aplikasi Warung" id="class-diagram-waf-warung">
+    <mxGraphModel dx="1422" dy="850" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1650" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- TITLE CONTAINER -->
+        <mxCell id="title_box" value="&lt;b&gt;CLASS DIAGRAM SISTEM WEB APPLICATION FIREWALL (WAF)&lt;/b&gt;&lt;br&gt;&lt;i&gt;Diselaraskan dengan File &amp;amp; Fungsi Aktual Aplikasi Warung&lt;/i&gt;" style="html=1;whiteSpace=wrap;fillColor=#1e293b;strokeColor=#0f172a;fontColor=#ffffff;fontSize=14;align=center;verticalAlign=middle;rounded=1;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="20" width="1530" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- 1. WAF CLASS -->
+        <mxCell id="class_waf" value="&lt;div style=&quot;text-align: center;&quot;&gt;&amp;lt;&amp;lt;core module&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;1. WAF&lt;/b&gt;&lt;br&gt;&lt;i&gt;(waf/waf.php)&lt;/i&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot;&gt;+ USE_ML_WAF : boolean = true&lt;br&gt;- ip_address : string&lt;br&gt;- payload : string&lt;br&gt;- request_method : string&lt;hr size=&quot;1&quot;&gt;+ waf_script_name() : string&lt;br&gt;+ waf_is_readonly_api() : bool&lt;br&gt;+ waf_is_safe_post_endpoint() : bool&lt;br&gt;+ waf_should_run_ml() : bool&lt;br&gt;+ block_request(reason: string) : void" style="swipe;html=1;whiteSpace=wrap;fillColor=#eff6ff;strokeColor=#3b82f6;strokeWidth=2;fontColor=#1e3a8a;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;rounded=1;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="440" y="100" width="320" height="230" as="geometry" />
+        </mxCell>
+
+        <!-- 2. CONFIG CLASS -->
+        <mxCell id="class_config" value="&lt;div style=&quot;text-align: center;&quot;&gt;&amp;lt;&amp;lt;configuration&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;2. Config&lt;/b&gt;&lt;br&gt;&lt;i&gt;(config.php)&lt;/i&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot;&gt;+ db_host : string = &quot;localhost&quot;&lt;br&gt;+ db_name : string = &quot;db_toko&quot;&lt;br&gt;+ db_user : string = &quot;root&quot;&lt;br&gt;+ db_pass : string = &quot;&quot;&lt;br&gt;+ secure_mode : boolean = false&lt;br&gt;+ use_ml_waf : boolean = true" style="swipe;html=1;whiteSpace=wrap;fillColor=#f8fafc;strokeColor=#64748b;strokeWidth=2;fontColor=#0f172a;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;rounded=1;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="100" width="300" height="190" as="geometry" />
+        </mxCell>
+
+        <!-- 3. CSRF CLASS -->
+        <mxCell id="class_csrf" value="&lt;div style=&quot;text-align: center;&quot;&gt;&amp;lt;&amp;lt;security module&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;3. CSRF&lt;/b&gt;&lt;br&gt;&lt;i&gt;(includes/csrf.php)&lt;/i&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot;&gt;- token_session : string&lt;hr size=&quot;1&quot;&gt;+ generate_csrf_token() : string&lt;br&gt;+ validate_csrf_token() : bool&lt;br&gt;+ csrf_field() : string" style="swipe;html=1;whiteSpace=wrap;fillColor=#f0fdf4;strokeColor=#22c55e;strokeWidth=2;fontColor=#14532d;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;rounded=1;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="340" width="300" height="170" as="geometry" />
+        </mxCell>
+
+        <!-- 4. BRUTEFORCE CLASS -->
+        <mxCell id="class_bruteforce" value="&lt;div style=&quot;text-align: center;&quot;&gt;&amp;lt;&amp;lt;security module&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;4. BruteForce&lt;/b&gt;&lt;br&gt;&lt;i&gt;(includes/brute_force.php)&lt;/i&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot;&gt;- request_limit : int = 5&lt;br&gt;- time_frame : int = 60&lt;br&gt;- json_file_path : string = &quot;blocked_ips.json&quot;&lt;hr size=&quot;1&quot;&gt;+ check_ip_block_status(ip: string) : bool&lt;br&gt;+ block_ip(ip: string, reason: string, duration: int) : bool&lt;br&gt;+ is_bruteforce(ip: string) : bool" style="swipe;html=1;whiteSpace=wrap;fillColor=#fff7ed;strokeColor=#f97316;strokeWidth=2;fontColor=#7c2d12;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;rounded=1;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="440" y="400" width="320" height="210" as="geometry" />
+        </mxCell>
+
+        <!-- 5. MLDETECTOR CLASS -->
+        <mxCell id="class_mldetector" value="&lt;div style=&quot;text-align: center;&quot;&gt;&amp;lt;&amp;lt;external api service&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;5. MLDetector&lt;/b&gt;&lt;br&gt;&lt;i&gt;(Railway API / waf/waf.php)&lt;/i&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot;&gt;- api_url : string = &quot;https://your-ml-waf-service.example.com/predict&quot;&lt;br&gt;- connect_timeout : int = 2&lt;br&gt;- timeout : int = 3&lt;hr size=&quot;1&quot;&gt;+ predict_payload(payload: string) : array" style="swipe;html=1;whiteSpace=wrap;fillColor=#faf5ff;strokeColor=#a855f7;strokeWidth=2;fontColor=#581c87;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;rounded=1;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="840" y="100" width="340" height="190" as="geometry" />
+        </mxCell>
+
+        <!-- 6. SECURITYLOGGER CLASS -->
+        <mxCell id="class_logger" value="&lt;div style=&quot;text-align: center;&quot;&gt;&amp;lt;&amp;lt;logger module&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;6. SecurityLogger&lt;/b&gt;&lt;br&gt;&lt;i&gt;(waf/logger.php)&lt;/i&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot;&gt;- log_file_path : string = &quot;waf/logs/waf.log&quot;&lt;hr size=&quot;1&quot;&gt;+ write_log(payload: string, result: string, latency_ms: float) : void" style="swipe;html=1;whiteSpace=wrap;fillColor=#f0fdfa;strokeColor=#14b8a6;strokeWidth=2;fontColor=#134e4a;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;rounded=1;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="840" y="340" width="340" height="160" as="geometry" />
+        </mxCell>
+
+        <!-- 7. WAFLOG CLASS (DB ENTITY) -->
+        <mxCell id="class_waflog" value="&lt;div style=&quot;text-align: center;&quot;&gt;&amp;lt;&amp;lt;database entity&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;7. WafLog&lt;/b&gt;&lt;br&gt;&lt;i&gt;(Table: waf_logs)&lt;/i&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot;&gt;- id : bigint [PK]&lt;br&gt;- user_id : int [FK] [nullable]&lt;br&gt;- ip_address : string&lt;br&gt;- request_method : string&lt;br&gt;- request_uri : string&lt;br&gt;- payload : string [nullable]&lt;br&gt;- classification : Classification&lt;br&gt;- attack_type : string&lt;br&gt;- confidence_score : float [nullable]&lt;br&gt;- action_taken : ActionTaken&lt;br&gt;- user_agent : string [nullable]&lt;br&gt;- latency_ms : float [nullable]&lt;br&gt;- created_at : datetime&lt;hr size=&quot;1&quot;&gt;+ save() : bool&lt;br&gt;+ find(id: bigint) : WafLog&lt;br&gt;+ getAll() : array" style="swipe;html=1;whiteSpace=wrap;fillColor=#fef2f2;strokeColor=#ef4444;strokeWidth=2;fontColor=#7f1d1d;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;rounded=1;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="100" width="330" height="420" as="geometry" />
+        </mxCell>
+
+        <!-- 8. BLOCKEDIP CLASS (DB ENTITY) -->
+        <mxCell id="class_blockedip" value="&lt;div style=&quot;text-align: center;&quot;&gt;&amp;lt;&amp;lt;database entity&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;8. BlockedIP&lt;/b&gt;&lt;br&gt;&lt;i&gt;(Table: waf_blocked_ips)&lt;/i&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot;&gt;- id : int [PK]&lt;br&gt;- ip_address : string [unique]&lt;br&gt;- reason : string [nullable]&lt;br&gt;- blocked_at : datetime&lt;br&gt;- expires_at : datetime [nullable]&lt;hr size=&quot;1&quot;&gt;+ save() : bool&lt;br&gt;+ delete() : bool&lt;br&gt;+ checkStatus(ip: string) : bool" style="swipe;html=1;whiteSpace=wrap;fillColor=#fff1f2;strokeColor=#f43f5e;strokeWidth=2;fontColor=#881337;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;rounded=1;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="440" y="680" width="320" height="220" as="geometry" />
+        </mxCell>
+
+        <!-- 9. CLASSIFICATION ENUM -->
+        <mxCell id="enum_classification" value="&lt;div style=&quot;text-align: center;&quot;&gt;&amp;lt;&amp;lt;enumeration&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;9. Classification&lt;/b&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot;&gt;ATTACK&lt;br&gt;SUSPICIOUS" style="swipe;html=1;whiteSpace=wrap;fillColor=#fdf4ff;strokeColor=#d946ef;strokeWidth=2;fontColor=#701a75;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;rounded=1;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="560" width="150" height="110" as="geometry" />
+        </mxCell>
+
+        <!-- 10. ACTIONTAKEN ENUM -->
+        <mxCell id="enum_actiontaken" value="&lt;div style=&quot;text-align: center;&quot;&gt;&amp;lt;&amp;lt;enumeration&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;10. ActionTaken&lt;/b&gt;&lt;/div&gt;&lt;hr size=&quot;1&quot;&gt;BLOCKED&lt;br&gt;ALLOWED&lt;br&gt;FLAGGED" style="swipe;html=1;whiteSpace=wrap;fillColor=#fdf4ff;strokeColor=#d946ef;strokeWidth=2;fontColor=#701a75;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;rounded=1;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1440" y="560" width="150" height="130" as="geometry" />
+        </mxCell>
+
+        <!-- RELATIONSHIPS / EDGES -->
+
+        <!-- WAF to Config (Uses) -->
+        <mxCell id="edge_waf_config" value="Uses &amp;lt;&amp;lt;secure_mode&amp;gt;&amp;gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=2;dashed=1;fontColor=#475569;startArrow=none;endArrow=open;endSize=8;" edge="1" parent="1" source="class_waf" target="class_config">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- WAF to CSRF (Composition) -->
+        <mxCell id="edge_waf_csrf" value="Composition (1:1)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#22c55e;strokeWidth=2;fontColor=#14532d;startArrow=diamond;startSize=12;startFill=1;endArrow=none;" edge="1" parent="1" source="class_waf" target="class_csrf">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="380" y="240" />
+              <mxPoint x="380" y="425" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- WAF to BruteForce (Composition) -->
+        <mxCell id="edge_waf_bruteforce" value="Composition (1:1)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#f97316;strokeWidth=2;fontColor=#7c2d12;startArrow=diamond;startSize=12;startFill=1;endArrow=none;" edge="1" parent="1" source="class_waf" target="class_bruteforce">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- WAF to MLDetector (Aggregation) -->
+        <mxCell id="edge_waf_mldetector" value="Aggregation (1:1)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#a855f7;strokeWidth=2;fontColor=#581c87;startArrow=diamond;startSize=12;startFill=0;endArrow=none;" edge="1" parent="1" source="class_waf" target="class_mldetector">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- WAF to SecurityLogger (Dependency) -->
+        <mxCell id="edge_waf_logger" value="Calls write_log()" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#14b8a6;strokeWidth=2;dashed=1;fontColor=#134e4a;startArrow=none;endArrow=open;endSize=8;" edge="1" parent="1" source="class_waf" target="class_logger">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="800" y="280" />
+              <mxPoint x="800" y="420" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- SecurityLogger to WafLog (Writes) -->
+        <mxCell id="edge_logger_waflog" value="Writes 1:* WafLog" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#ef4444;strokeWidth=2;fontColor=#7f1d1d;startArrow=none;endArrow=open;endSize=8;" edge="1" parent="1" source="class_logger" target="class_waflog">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1220" y="420" />
+              <mxPoint x="1220" y="310" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- BruteForce to BlockedIP (Manages) -->
+        <mxCell id="edge_bruteforce_blockedip" value="Manages 1:* BlockedIP" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#f43f5e;strokeWidth=2;fontColor=#881337;startArrow=none;endArrow=open;endSize=8;" edge="1" parent="1" source="class_bruteforce" target="class_blockedip">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Classification to WafLog (Type) -->
+        <mxCell id="edge_classification_waflog" value="Type" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#d946ef;strokeWidth=1;dashed=1;fontColor=#701a75;startArrow=none;endArrow=open;endSize=6;" edge="1" parent="1" source="enum_classification" target="class_waflog">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1335" y="530" />
+              <mxPoint x="1335" y="530" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ActionTaken to WafLog (Action) -->
+        <mxCell id="edge_actiontaken_waflog" value="Action" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#d946ef;strokeWidth=1;dashed=1;fontColor=#701a75;startArrow=none;endArrow=open;endSize=6;" edge="1" parent="1" source="enum_actiontaken" target="class_waflog">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1515" y="520" />
+              <mxPoint x="1515" y="520" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

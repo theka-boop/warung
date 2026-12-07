@@ -1,0 +1,34 @@
+# Konfigurasi & Kredensial Pribadi
+config.php
+.env
+.env.*
+
+# Log Aplikasi & WAF (berisi IP, payload uji, dan token sesi)
+waf/logs/*
+!waf/logs/.gitkeep
+
+# State Runtime Rate Limiter
+includes/blocked_ips.json
+
+# Berkas Upload Pengguna
+uploads/*
+!uploads/.gitkeep
+!uploads/products/
+uploads/products/*
+!uploads/products/.gitkeep
+
+# Arsip Backup & File Sementara
+*.zip
+*.tar.gz
+*.sql.gz
+*.bak
+
+# Script Debug / Pengujian Sementara
+phpinfo.php
+logintes.php
+
+# File Sistem & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

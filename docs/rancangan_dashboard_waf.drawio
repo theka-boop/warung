@@ -1,0 +1,129 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="T003 - Rancangan Antarmuka Dashboard WAF" id="t003">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="900" pageHeight="700">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        
+        <!-- BINGKAI UTAMA -->
+        <mxCell id="main_frame" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="860" height="660" as="geometry"/>
+        </mxCell>
+        
+        <!-- HEADER KODE HALAMAN -->
+        <mxCell id="code_box" value="&lt;b&gt;T003&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;align=left;spacingLeft=15;fontSize=12;fontFamily=Arial;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="820" height="40" as="geometry"/>
+        </mxCell>
+        
+        <!-- KOTAK WIREFRAME MONITOR WAF (Kiri) -->
+        <mxCell id="wireframe_border" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="40" y="100" width="520" height="360" as="geometry"/>
+        </mxCell>
+        
+        <!-- Elemen di dalam Wireframe (Dashboard Mockup) -->
+        <!-- Sidebar -->
+        <mxCell id="wf_sidebar" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="40" y="100" width="110" height="360" as="geometry"/>
+        </mxCell>
+        <mxCell id="wf_sidebar_title" value="WAF Admin" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="110" width="110" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="wf_menu1" value="[X] Dashboard" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=8;align=left;spacingLeft=5;" vertex="1" parent="1">
+          <mxGeometry x="45" y="140" width="100" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="wf_menu2" value="[ ] Log WAF (T004)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontSize=8;align=left;spacingLeft=5;" vertex="1" parent="1">
+          <mxGeometry x="45" y="165" width="100" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="wf_menu3" value="[ ] IP Terblokir (T005)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontSize=8;align=left;spacingLeft=5;" vertex="1" parent="1">
+          <mxGeometry x="45" y="190" width="100" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="wf_menu4" value="[ ] Pengaturan (T006)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontSize=8;align=left;spacingLeft=5;" vertex="1" parent="1">
+          <mxGeometry x="45" y="215" width="100" height="18" as="geometry"/>
+        </mxCell>
+        
+        <!-- Header Dashboard -->
+        <mxCell id="wf_hdr" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fafafa;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="150" y="100" width="410" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="wf_hdr_title" value="Keamanan Web Application Firewall (WAF) - Monitoring" style="text;html=1;align=left;verticalAlign=middle;fontSize=9;fontStyle=1;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="150" y="100" width="300" height="35" as="geometry"/>
+        </mxCell>
+        
+        <!-- Cards KPI -->
+        <mxCell id="card1" value="&lt;font size=&quot;1&quot;&gt;Total Serangan&lt;br&gt;&lt;b&gt;1,245&lt;/b&gt;&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="160" y="145" width="90" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="card2" value="&lt;font size=&quot;1&quot;&gt;IP Diblokir&lt;br&gt;&lt;b&gt;8 Aktif&lt;/b&gt;&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="260" y="145" width="90" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="card3" value="&lt;font size=&quot;1&quot;&gt;Akurasi ML&lt;br&gt;&lt;b&gt;99.4%&lt;/b&gt;&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="360" y="145" width="90" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="card4" value="&lt;font size=&quot;1&quot;&gt;Mode WAF&lt;br&gt;&lt;b&gt;AKTIF&lt;/b&gt;&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="460" y="145" width="90" height="40" as="geometry"/>
+        </mxCell>
+        
+        <!-- Area Grafik (Simulasi) -->
+        <mxCell id="wf_chart" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="160" y="200" width="390" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="wf_chart_title" value="Grafik Tren Serangan 7 Hari Terakhir (T008)" style="text;html=1;align=center;verticalAlign=middle;fontSize=8;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="160" y="200" width="390" height="20" as="geometry"/>
+        </mxCell>
+        <!-- Garis Grafik Simulasi -->
+        <mxCell id="graph_line" value="" style="curved=1;endArrow=none;html=1;strokeWidth=2;strokeColor=#000000;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="180" y="290" as="sourcePoint"/>
+            <mxPoint x="530" y="240" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="240" y="230"/>
+              <mxPoint x="320" y="280"/>
+              <mxPoint x="400" y="220"/>
+              <mxPoint x="460" y="270"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Tabel Log Terakhir -->
+        <mxCell id="wf_table" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="160" y="325" width="390" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="wf_table_hdr" value="IP Address        Tipe Serangan        Aksi        Waktu" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;fontSize=8;align=left;spacingLeft=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="160" y="325" width="390" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="wf_row1" value="192.168.1.1       SQL Injection        BLOCKED     10:45" style="text;html=1;align=left;verticalAlign=middle;fontSize=8;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="160" y="347" width="390" height="15" as="geometry"/>
+        </mxCell>
+        <mxCell id="wf_row2" value="10.0.0.45         Cross-Site Scripting BLOCKED     10:42" style="text;html=1;align=left;verticalAlign=middle;fontSize=8;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="160" y="364" width="390" height="15" as="geometry"/>
+        </mxCell>
+        <mxCell id="wf_row3" value="172.16.8.9        Brute Force Login   BLOCKED     10:39" style="text;html=1;align=left;verticalAlign=middle;fontSize=8;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="160" y="381" width="390" height="15" as="geometry"/>
+        </mxCell>
+        
+        <!-- KOTAK NAVIGASI (Kanan) -->
+        <mxCell id="navigation_box" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="580" y="100" width="280" height="360" as="geometry"/>
+        </mxCell>
+        <mxCell id="nav_title" value="Navigasi" style="text;html=1;align=left;verticalAlign=top;fontSize=12;fontStyle=1;spacingLeft=15;spacingTop=15;" vertex="1" parent="1">
+          <mxGeometry x="580" y="100" width="280" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="nav_desc" value="• Klik Menu 'Log WAF' menuju T004&#10;&#10;• Klik Menu 'IP Terblokir' menuju T005&#10;&#10;• Klik Menu 'Pengaturan' menuju T006&#10;&#10;• Klik Judul Grafik menuju T008&#10;&#10;• Klik Tombol 'Logout' menuju T001" style="text;html=1;align=left;verticalAlign=top;fontSize=11;fontFamily=Arial;spacingLeft=15;spacingTop=45;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="580" y="100" width="260" height="300" as="geometry"/>
+        </mxCell>
+        
+        <!-- KOTAK KETERANGAN (Bawah) -->
+        <mxCell id="details_box" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="40" y="480" width="820" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="det_title" value="Keterangan" style="text;html=1;align=left;verticalAlign=top;fontSize=11;fontStyle=1;spacingLeft=15;spacingTop=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="480" width="820" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="det_desc" value="Ukuran: 1920 x 1080&#10;Font: Arial&#10;Warna: Hitam, Abu-abu, Putih&#10;Deskripsi: Halaman ini berfungsi sebagai beranda monitoring utama bagi Administrator setelah berhasil melakukan autentikasi login (T001). Dashboard menampilkan ringkasan data statistik ancaman, grafik tren serangan harian (T008), daftar log serangan terbaru (T004), serta kontrol pintas modul WAF (T006)." style="text;html=1;align=left;verticalAlign=top;fontSize=11;fontFamily=Arial;spacingLeft=15;spacingTop=35;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="40" y="480" width="800" height="100" as="geometry"/>
+        </mxCell>
+        
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

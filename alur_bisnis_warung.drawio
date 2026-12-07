@@ -1,0 +1,447 @@
+<mxfile host="app.diagrams.net" modified="2024-01-01T00:00:00.000Z" agent="5.0" version="21.0.0" etag="drawio" type="device">
+  <diagram name="Alur Bisnis Warung" id="bpmn-diagram">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3300" pageHeight="2339" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- Pool: Customer -->
+        <mxCell id="pool-customer" value="Customer" style="swimlane;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="50" y="50" width="1500" height="2200" as="geometry" />
+        </mxCell>
+        
+        <!-- Pool: Admin -->
+        <mxCell id="pool-admin" value="Admin" style="swimlane;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="1650" y="50" width="1500" height="2200" as="geometry" />
+        </mxCell>
+        
+        <!-- ========== CUSTOMER REGISTRATION PROCESS ========== -->
+        
+        <!-- Start Event: Customer Registration -->
+        <mxCell id="start-register" value="" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;" vertex="1" parent="pool-customer">
+          <mxGeometry x="50" y="100" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="label-start-register" value="Mulai Registrasi" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;" vertex="1" parent="pool-customer">
+          <mxGeometry x="10" y="145" width="120" height="20" as="geometry" />
+        </mxCell>
+        
+        <!-- Task: Customer Sign Up -->
+        <mxCell id="task-signup" value="Daftar Akun&#xa;(Sign Up)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="pool-customer">
+          <mxGeometry x="50" y="200" width="120" height="60" as="geometry" />
+        </mxCell>
+        
+        <!-- Sequence Flow -->
+        <mxCell id="flow-start-signup" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;" edge="1" parent="pool-customer" source="start-register" target="task-signup">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Gateway: Admin Approval -->
+        <mxCell id="gateway-approval" value="" style="rhombus;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;" vertex="1" parent="pool-customer">
+          <mxGeometry x="50" y="300" width="120" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="label-gateway-approval" value="Menunggu&#xa;Konfirmasi Admin" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;" vertex="1" parent="pool-customer">
+          <mxGeometry x="30" y="320" width="160" height="40" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="flow-signup-gateway" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;" edge="1" parent="pool-customer" source="task-signup" target="gateway-approval">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Message Flow: Request Approval -->
+        <mxCell id="msg-request-approval" value="Request Approval" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;dashed=1;dashPattern=8 8;endArrow=block;endFill=1;" edge="1" parent="1" source="gateway-approval" target="task-admin-review">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Admin Task: Review Registration -->
+        <mxCell id="task-admin-review" value="Review&#xa;Registrasi Customer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="pool-admin">
+          <mxGeometry x="1650" y="200" width="140" height="60" as="geometry" />
+        </mxCell>
+        
+        <!-- Gateway: Admin Decision -->
+        <mxCell id="gateway-admin-decision" value="" style="rhombus;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;" vertex="1" parent="pool-admin">
+          <mxGeometry x="1650" y="300" width="140" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="label-gateway-admin-decision" value="Konfirmasi?" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;" vertex="1" parent="pool-admin">
+          <mxGeometry x="1630" y="320" width="180" height="40" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="flow-review-decision" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;" edge="1" parent="pool-admin" source="task-admin-review" target="gateway-admin-decision">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Admin Task: Confirm Customer -->
+        <mxCell id="task-admin-confirm" value="Konfirmasi&#xa;Customer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="pool-admin">
+          <mxGeometry x="1650" y="420" width="140" height="60" as="geometry" />
+        </mxCell>
+        
+        <!-- Admin Task: Reject Customer -->
+        <mxCell id="task-admin-reject" value="Tolak&#xa;Customer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="pool-admin">
+          <mxGeometry x="1650" y="520" width="140" height="60" as="geometry" />
+        </mxCell>
+        
+        <!-- Sequence Flows from Gateway -->
+        <mxCell id="flow-confirm-yes" value="Ya" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="pool-admin" source="gateway-admin-decision" target="task-admin-confirm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="flow-reject-no" value="Tidak" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="pool-admin" source="gateway-admin-decision" target="task-admin-reject">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Message Flow: Approval Result -->
+        <mxCell id="msg-approved" value="Dikonfirmasi" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;dashed=1;dashPattern=8 8;endArrow=block;endFill=1;" edge="1" parent="1" source="task-admin-confirm" target="gateway-customer-approved">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="msg-rejected" value="Ditolak" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;dashed=1;dashPattern=8 8;endArrow=block;endFill=1;" edge="1" parent="1" source="task-admin-reject" target="end-rejected">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Gateway: Customer Approved? -->
+        <mxCell id="gateway-customer-approved" value="" style="rhombus;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;" vertex="1" parent="pool-customer">
+          <mxGeometry x="50" y="420" width="120" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="label-gateway-approved" value="Dikonfirmasi?" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;" vertex="1" parent="pool-customer">
+          <mxGeometry x="30" y="440" width="160" height="40" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="flow-gateway-approved" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;" edge="1" parent="pool-customer" source="gateway-approval" target="gateway-customer-approved">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="110" y="380" />
+              <mxPoint x="110" y="460" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Task: Customer Login -->
+        <mxCell id="task-login" value="Login" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="pool-customer">
+          <mxGeometry x="50" y="540" width="120" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="flow-approved-login" value="Ya" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="pool-customer" source="gateway-customer-approved" target="task-login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- End Event: Rejected -->
+        <mxCell id="end-rejected" value="" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;" vertex="1" parent="pool-customer">
+          <mxGeometry x="250" y="540" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="label-end-rejected" value="Registrasi Ditolak" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;" vertex="1" parent="pool-customer">
+          <mxGeometry x="300" y="545" width="120" height="20" as="geometry" />
+        </mxCell>
+        
+        <!-- ========== ONLINE ORDER PROCESS ========== -->
+        
+        <!-- Start Event: Browse Catalog -->
+        <mxCell id="start-browse" value="" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;" vertex="1" parent="pool-customer">
+          <mxGeometry x="50" y="700" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="label-start-browse" value="Lihat Katalog" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;" vertex="1" parent="pool-customer">
+          <mxGeometry x="10" y="745" width="120" height="20" as="geometry" />
+        </mxCell>
+        
+        <!-- Task: Browse Products -->
+        <mxCell id="task-browse" value="Lihat Katalog Produk" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="pool-customer">
+          <mxGeometry x="50" y="800" width="120" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="flow-start-browse" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;" edge="1" parent="pool-customer" source="start-browse" target="task-browse">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Gateway: Add to Cart? -->
+        <mxCell id="gateway-add-cart" value="" style="rhombus;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;" vertex="1" parent="pool-customer">
+          <mxGeometry x="50" y="900" width="120" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="label-gateway-add-cart" value="Tambah ke&#xa;Keranjang?" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;" vertex="1" parent="pool-customer">
+          <mxGeometry x="30" y="920" width="160" height="40" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="flow-browse-cart" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;" edge="1" parent="pool-customer" source="task-browse" target="gateway-add-cart">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Task: Add to Cart -->
+        <mxCell id="task-add-cart" value="Tambah ke&#xa;Keranjang" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="pool-customer">
+          <mxGeometry x="50" y="1020" width="120" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="flow-add-cart-yes" value="Ya" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="pool-customer" source="gateway-add-cart" target="task-add-cart">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Task: View Cart -->
+        <mxCell id="task-view-cart" value="Lihat Keranjang" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="pool-customer">
+          <mxGeometry x="50" y="1120" width="120" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="flow-cart-view" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;" edge="1" parent="pool-customer" source="task-add-cart" target="task-view-cart">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Task: Checkout -->
+        <mxCell id="task-checkout" value="Checkout" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="pool-customer">
+          <mxGeometry x="50" y="1220" width="120" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="flow-view-checkout" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;" edge="1" parent="pool-customer" source="task-view-cart" target="task-checkout">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Task: Send WhatsApp -->
+        <mxCell id="task-whatsapp" value="Kirim Pesan&#xa;WhatsApp" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="pool-customer">
+          <mxGeometry x="50" y="1320" width="120" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="flow-checkout-wa" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;" edge="1" parent="pool-customer" source="task-checkout" target="task-whatsapp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Message Flow: Order Created -->
+        <mxCell id="msg-order-created" value="Order Created&#xa;(Status: Pending)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;dashed=1;dashPattern=8 8;endArrow=block;endFill=1;" edge="1" parent="1" source="task-checkout" target="task-admin-view-orders">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Admin Task: View Orders -->
+        <mxCell id="task-admin-view-orders" value="Lihat Daftar&#xa;Pesanan" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="pool-admin">
+          <mxGeometry x="1650" y="1200" width="140" height="60" as="geometry" />
+        </mxCell>
+        
+        <!-- Gateway: Admin Confirm Order? -->
+        <mxCell id="gateway-admin-confirm-order" value="" style="rhombus;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;" vertex="1" parent="pool-admin">
+          <mxGeometry x="1650" y="1300" width="140" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="label-gateway-confirm-order" value="Konfirmasi&#xa;Pesanan?" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;" vertex="1" parent="pool-admin">
+          <mxGeometry x="1630" y="1320" width="180" height="40" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="flow-view-confirm" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;" edge="1" parent="pool-admin" source="task-admin-view-orders" target="gateway-admin-confirm-order">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Admin Task: Confirm Order -->
+        <mxCell id="task-admin-confirm-order" value="Konfirmasi&#xa;Pesanan" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="pool-admin">
+          <mxGeometry x="1650" y="1420" width="140" height="60" as="geometry" />
+        </mxCell>
+        
+        <!-- Admin Task: Cancel Order -->
+        <mxCell id="task-admin-cancel-order" value="Batalkan&#xa;Pesanan" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="pool-admin">
+          <mxGeometry x="1650" y="1520" width="140" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="flow-confirm-order-yes" value="Ya" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="pool-admin" source="gateway-admin-confirm-order" target="task-admin-confirm-order">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="flow-cancel-order-no" value="Tidak" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="pool-admin" source="gateway-admin-confirm-order" target="task-admin-cancel-order">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Message Flow: Order Confirmed -->
+        <mxCell id="msg-order-confirmed" value="Order Confirmed" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;dashed=1;dashPattern=8 8;endArrow=block;endFill=1;" edge="1" parent="1" source="task-admin-confirm-order" target="gateway-payment">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Gateway: Payment Received? -->
+        <mxCell id="gateway-payment" value="" style="rhombus;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;" vertex="1" parent="pool-admin">
+          <mxGeometry x="1650" y="1620" width="140" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="label-gateway-payment" value="Pembayaran&#xa;Diterima?" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;" vertex="1" parent="pool-admin">
+          <mxGeometry x="1630" y="1640" width="180" height="40" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="flow-confirm-payment" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;" edge="1" parent="pool-admin" source="task-admin-confirm-order" target="gateway-payment">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Admin Task: Mark as Paid -->
+        <mxCell id="task-mark-paid" value="Tandai Sudah&#xa;Dibayar" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="pool-admin">
+          <mxGeometry x="1650" y="1740" width="140" height="60" as="geometry" />
+        </mxCell>
+        
+        <!-- Admin Task: Update Stock -->
+        <mxCell id="task-update-stock" value="Update Stok&#xa;Produk" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="pool-admin">
+          <mxGeometry x="1650" y="1840" width="140" height="60" as="geometry" />
+        </mxCell>
+        
+        <!-- Admin Task: Create Transaction -->
+        <mxCell id="task-create-transaction" value="Buat Transaksi" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="pool-admin">
+          <mxGeometry x="1650" y="1940" width="140" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="flow-payment-paid" value="Ya" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="pool-admin" source="gateway-payment" target="task-mark-paid">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="flow-paid-stock" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;" edge="1" parent="pool-admin" source="task-mark-paid" target="task-update-stock">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="flow-stock-transaction" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;" edge="1" parent="pool-admin" source="task-update-stock" target="task-create-transaction">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- End Event: Order Complete -->
+        <mxCell id="end-order-complete" value="" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;" vertex="1" parent="pool-admin">
+          <mxGeometry x="1700" y="2040" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="label-end-order-complete" value="Pesanan Selesai" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;" vertex="1" parent="pool-admin">
+          <mxGeometry x="1750" y="2045" width="120" height="20" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="flow-transaction-end" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;" edge="1" parent="pool-admin" source="task-create-transaction" target="end-order-complete">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- ========== POS PROCESS ========== -->
+        
+        <!-- Start Event: POS -->
+        <mxCell id="start-pos" value="" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;" vertex="1" parent="pool-admin">
+          <mxGeometry x="1650" y="800" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="label-start-pos" value="Mulai POS" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;" vertex="1" parent="pool-admin">
+          <mxGeometry x="1610" y="845" width="120" height="20" as="geometry" />
+        </mxCell>
+        
+        <!-- Admin Task: Select Products -->
+        <mxCell id="task-select-products" value="Pilih Produk&#xa;(Kasir)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="pool-admin">
+          <mxGeometry x="1650" y="900" width="140" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="flow-start-select" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;" edge="1" parent="pool-admin" source="start-pos" target="task-select-products">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Gateway: Price Type -->
+        <mxCell id="gateway-price-type" value="" style="rhombus;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;" vertex="1" parent="pool-admin">
+          <mxGeometry x="1650" y="1000" width="140" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="label-gateway-price-type" value="Tipe Harga?" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;" vertex="1" parent="pool-admin">
+          <mxGeometry x="1630" y="1020" width="180" height="40" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="flow-select-price" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;" edge="1" parent="pool-admin" source="task-select-products" target="gateway-price-type">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Admin Task: Process Transaction -->
+        <mxCell id="task-process-pos" value="Proses Transaksi&#xa;(POS)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="pool-admin">
+          <mxGeometry x="1650" y="1120" width="140" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="flow-price-process" value="Eceran/Grosir" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="pool-admin" source="gateway-price-type" target="task-process-pos">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Admin Task: Print Receipt -->
+        <mxCell id="task-print-receipt" value="Cetak Struk" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="pool-admin">
+          <mxGeometry x="1650" y="1220" width="140" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="flow-process-print" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;" edge="1" parent="pool-admin" source="task-process-pos" target="task-print-receipt">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1720" y="1150" />
+              <mxPoint x="1720" y="1250" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Connect POS to Update Stock -->
+        <mxCell id="flow-print-stock" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;" edge="1" parent="pool-admin" source="task-print-receipt" target="task-update-stock">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1720" y="1280" />
+              <mxPoint x="1720" y="1870" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- ========== PRODUCT MANAGEMENT ========== -->
+        
+        <!-- Start Event: Product Management -->
+        <mxCell id="start-product-mgmt" value="" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;" vertex="1" parent="pool-admin">
+          <mxGeometry x="1850" y="200" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="label-start-product-mgmt" value="Kelola Produk" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;" vertex="1" parent="pool-admin">
+          <mxGeometry x="1900" y="145" width="120" height="20" as="geometry" />
+        </mxCell>
+        
+        <!-- Gateway: Product Action -->
+        <mxCell id="gateway-product-action" value="" style="rhombus;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;" vertex="1" parent="pool-admin">
+          <mxGeometry x="1850" y="300" width="140" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="label-gateway-product-action" value="Aksi?" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;" vertex="1" parent="pool-admin">
+          <mxGeometry x="1830" y="320" width="180" height="40" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="flow-start-product" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;" edge="1" parent="pool-admin" source="start-product-mgmt" target="gateway-product-action">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Admin Task: Add Product -->
+        <mxCell id="task-add-product" value="Tambah Produk" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="pool-admin">
+          <mxGeometry x="2050" y="300" width="120" height="60" as="geometry" />
+        </mxCell>
+        
+        <!-- Admin Task: Edit Product -->
+        <mxCell id="task-edit-product" value="Edit Produk" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="pool-admin">
+          <mxGeometry x="2050" y="400" width="120" height="60" as="geometry" />
+        </mxCell>
+        
+        <!-- Admin Task: Delete Product -->
+        <mxCell id="task-delete-product" value="Hapus Produk" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="pool-admin">
+          <mxGeometry x="2050" y="500" width="120" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="flow-product-add" value="Tambah" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="pool-admin" source="gateway-product-action" target="task-add-product">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="flow-product-edit" value="Edit" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="pool-admin" source="gateway-product-action" target="task-edit-product">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="flow-product-delete" value="Hapus" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="pool-admin" source="gateway-product-action" target="task-delete-product">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- End Event: Product Management Complete -->
+        <mxCell id="end-product-mgmt" value="" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;" vertex="1" parent="pool-admin">
+          <mxGeometry x="2200" y="430" width="40" height="40" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="flow-product-end" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;" edge="1" parent="pool-admin" source="task-add-product" target="end-product-mgmt">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2110" y="330" />
+              <mxPoint x="2220" y="330" />
+              <mxPoint x="2220" y="450" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="flow-product-edit-end" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;" edge="1" parent="pool-admin" source="task-edit-product" target="end-product-mgmt">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2110" y="430" />
+              <mxPoint x="2220" y="430" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="flow-product-delete-end" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;" edge="1" parent="pool-admin" source="task-delete-product" target="end-product-mgmt">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2110" y="530" />
+              <mxPoint x="2220" y="530" />
+              <mxPoint x="2220" y="450" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

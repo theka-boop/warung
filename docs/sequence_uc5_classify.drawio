@@ -1,0 +1,76 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="UC5 - Mengklasifikasikan Payload" id="uc5">
+    <mxGraphModel dx="1100" dy="560" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="2" value=":WAF" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="10" y="20" width="120" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="3" value=":MLDetector" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="200" y="20" width="130" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="4" value=":MLService" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="400" y="20" width="130" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="5" value=":SecurityLogger" style="rounded=0;whiteSpace=wrap;html=1;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="590" y="20" width="140" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="6" style="endArrow=none;dashed=1;dashPattern=5 5;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="70" y="60" as="sourcePoint"/><mxPoint x="70" y="500" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="7" style="endArrow=none;dashed=1;dashPattern=5 5;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="265" y="60" as="sourcePoint"/><mxPoint x="265" y="500" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="8" style="endArrow=none;dashed=1;dashPattern=5 5;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="465" y="60" as="sourcePoint"/><mxPoint x="465" y="500" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="9" style="endArrow=none;dashed=1;dashPattern=5 5;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="660" y="60" as="sourcePoint"/><mxPoint x="660" y="500" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="10" value="①predict_payload(payload)" style="endArrow=block;endFill=1;html=1;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="70" y="100" as="sourcePoint"/><mxPoint x="265" y="100" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="11" value="②classify(featuresVector)" style="endArrow=block;endFill=1;html=1;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="265" y="140" as="sourcePoint"/><mxPoint x="465" y="140" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="12" value="③predictionResult" style="endArrow=open;endFill=0;dashed=1;html=1;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="465" y="180" as="sourcePoint"/><mxPoint x="265" y="180" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="20" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="220" width="700" height="260" as="geometry"/>
+        </mxCell>
+        <mxCell id="21" value="alt" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;fontStyle=1;fillColor=#FFFFFF;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="40" y="220" width="30" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="22" value="[connectionSuccess = false]" style="text;html=1;fontSize=11;fontStyle=1;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="440" y="222" width="220" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="23" value="④handleCurlError()" style="endArrow=block;endFill=1;html=1;fontSize=11;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="265" y="260" as="sourcePoint"/><mxPoint x="265" y="285" as="targetPoint"/>
+            <Array as="points"><mxPoint x="350" y="260"/><mxPoint x="350" y="285"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="24" value="⑤write_log(payload, &quot;ERROR-ML: Curl failed&quot;)" style="endArrow=block;endFill=1;html=1;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="265" y="310" as="sourcePoint"/><mxPoint x="660" y="310" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="25" value="⑥success" style="endArrow=open;endFill=0;dashed=1;html=1;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="660" y="340" as="sourcePoint"/><mxPoint x="265" y="340" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="26" value="⑦failOpenResult" style="endArrow=open;endFill=0;dashed=1;html=1;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="265" y="370" as="sourcePoint"/><mxPoint x="70" y="370" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="27" style="endArrow=none;dashed=1;dashPattern=10 10;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="40" y="400" as="sourcePoint"/><mxPoint x="740" y="400" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="28" value="[connectionSuccess = true]" style="text;html=1;fontSize=11;fontStyle=1;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="440" y="402" width="220" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="29" value="⑧predictionResult" style="endArrow=open;endFill=0;dashed=1;html=1;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="265" y="445" as="sourcePoint"/><mxPoint x="70" y="445" as="targetPoint"/></mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,67 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="UC4 - Mengekstraksi Fitur Payload" id="uc4">
+    <mxGraphModel dx="900" dy="520" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="2" value=":WAF" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="10" y="20" width="120" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="3" value=":MLDetector" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="210" y="20" width="130" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="4" value=":MLService" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="420" y="20" width="130" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="5" style="endArrow=none;dashed=1;dashPattern=5 5;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="70" y="60" as="sourcePoint"/><mxPoint x="70" y="450" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="6" style="endArrow=none;dashed=1;dashPattern=5 5;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="275" y="60" as="sourcePoint"/><mxPoint x="275" y="450" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="7" style="endArrow=none;dashed=1;dashPattern=5 5;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="485" y="60" as="sourcePoint"/><mxPoint x="485" y="450" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="10" value="①predict_payload(payload)" style="endArrow=block;endFill=1;html=1;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="70" y="100" as="sourcePoint"/><mxPoint x="275" y="100" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="11" value="②predict(payload)" style="endArrow=block;endFill=1;html=1;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="275" y="140" as="sourcePoint"/><mxPoint x="485" y="140" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="12" value="③decodeJSON()" style="endArrow=block;endFill=1;html=1;fontSize=11;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="485" y="180" as="sourcePoint"/><mxPoint x="485" y="205" as="targetPoint"/>
+            <Array as="points"><mxPoint x="560" y="180"/><mxPoint x="560" y="205"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="20" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="220" y="235" width="340" height="195" as="geometry"/>
+        </mxCell>
+        <mxCell id="21" value="alt" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;fontStyle=1;fillColor=#FFFFFF;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="220" y="235" width="30" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="22" value="[decodeSuccess = false]" style="text;html=1;fontSize=11;fontStyle=1;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="350" y="237" width="200" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="23" value="④returnError()" style="endArrow=open;endFill=0;dashed=1;html=1;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="485" y="275" as="sourcePoint"/><mxPoint x="275" y="275" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="24" style="endArrow=none;dashed=1;dashPattern=10 10;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="220" y="310" as="sourcePoint"/><mxPoint x="560" y="310" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="25" value="[decodeSuccess = true]" style="text;html=1;fontSize=11;fontStyle=1;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="350" y="312" width="200" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="26" value="⑤extractFeatures()" style="endArrow=block;endFill=1;html=1;fontSize=11;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="485" y="350" as="sourcePoint"/><mxPoint x="485" y="375" as="targetPoint"/>
+            <Array as="points"><mxPoint x="560" y="350"/><mxPoint x="560" y="375"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="27" value="⑥featuresVector" style="endArrow=open;endFill=0;dashed=1;html=1;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="485" y="405" as="sourcePoint"/><mxPoint x="275" y="405" as="targetPoint"/></mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

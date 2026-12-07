@@ -1,0 +1,141 @@
+<mxfile host="Electron" modified="2026-07-15T00:00:00.000Z" agent="5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/21.6.8 Chrome/114.0.5735.289 Electron/25.8.4 Safari/537.36" version="21.6.8" type="device">
+  <diagram id="diagram_dashboard" name="Dashboard Monitoring Sequence">
+    <mxGraphModel dx="1000" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- Judul Diagram -->
+        <mxCell id="title" value="Sequence Diagram - Skenario &quot;Memantau Dashboard Monitoring WAF&quot; (UC-08)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14;fontStyle=1;fontFamily=Times New Roman;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="135" y="10" width="550" height="30" as="geometry" />
+        </mxCell>
+        
+        <!-- Lifeline 1: Administrator (Actor) -->
+        <mxCell id="ll_admin" value="Administrator" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;elbowEdgeStyle&quot;,&quot;elbow&quot;:&quot;vertical&quot;,&quot;curved&quot;:0,&quot;rounded&quot;:0};strokeColor=#000000;fillColor=#ffffff;fontFamily=Times New Roman;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="60" y="60" width="100" height="380" as="geometry" />
+        </mxCell>
+        <mxCell id="act_admin" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;strokeColor=#000000;fillColor=#ffffff;" vertex="1" parent="ll_admin">
+          <mxGeometry x="45" y="70" width="10" height="280" as="geometry" />
+        </mxCell>
+        
+        <!-- Lifeline 2: Dashboard Controller -->
+        <mxCell id="ll_controller" value="Dashboard Controller" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;elbowEdgeStyle&quot;,&quot;elbow&quot;:&quot;vertical&quot;,&quot;curved&quot;:0,&quot;rounded&quot;:0};strokeColor=#000000;fillColor=#ffffff;fontFamily=Times New Roman;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="220" y="60" width="140" height="380" as="geometry" />
+        </mxCell>
+        <mxCell id="act_controller" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;strokeColor=#000000;fillColor=#ffffff;" vertex="1" parent="ll_controller">
+          <mxGeometry x="65" y="70" width="10" height="270" as="geometry" />
+        </mxCell>
+        
+        <!-- Lifeline 3: Log Repository -->
+        <mxCell id="ll_repo" value="Log Repository" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;elbowEdgeStyle&quot;,&quot;elbow&quot;:&quot;vertical&quot;,&quot;curved&quot;:0,&quot;rounded&quot;:0};strokeColor=#000000;fillColor=#ffffff;fontFamily=Times New Roman;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="420" y="60" width="120" height="380" as="geometry" />
+        </mxCell>
+        <mxCell id="act_repo" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;strokeColor=#000000;fillColor=#ffffff;" vertex="1" parent="ll_repo">
+          <mxGeometry x="55" y="90" width="10" height="120" as="geometry" />
+        </mxCell>
+        
+        <!-- Lifeline 4: Basis Data (MySQL) -->
+        <mxCell id="ll_db" value="Basis Data (MySQL)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;elbowEdgeStyle&quot;,&quot;elbow&quot;:&quot;vertical&quot;,&quot;curved&quot;:0,&quot;rounded&quot;:0};strokeColor=#000000;fillColor=#ffffff;fontFamily=Times New Roman;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="600" y="60" width="120" height="380" as="geometry" />
+        </mxCell>
+        <mxCell id="act_db" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;strokeColor=#000000;fillColor=#ffffff;" vertex="1" parent="ll_db">
+          <mxGeometry x="55" y="120" width="10" height="60" as="geometry" />
+        </mxCell>
+        
+        <!-- Stacked Activation Box for olahStatistikDanGrafik Self-Call -->
+        <mxCell id="act_controller_stats" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;strokeColor=#000000;fillColor=#ffffff;" vertex="1" parent="ll_controller">
+          <mxGeometry x="70" y="240" width="10" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Messages / Arrows -->
+        
+        <!-- 1. Admin to Controller: Akses Halaman Dashboard -->
+        <mxCell id="msg_akses" value="Akses Halaman Dashboard" style="html=1;verticalAlign=bottom;endArrow=block;strokeColor=#000000;fontFamily=Times New Roman;fontSize=10;endFill=1;" edge="1" parent="1" source="act_admin" target="act_controller">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="115" y="130" as="sourcePoint" />
+            <mxPoint x="280" y="130" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="190" y="130" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- 2. Controller to Repository: getAttackHistory() -->
+        <mxCell id="msg_get" value="getAttackHistory()" style="html=1;verticalAlign=bottom;endArrow=block;strokeColor=#000000;fontFamily=Times New Roman;fontSize=10;endFill=1;" edge="1" parent="1" source="act_controller" target="act_repo">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="295" y="150" as="sourcePoint" />
+            <mxPoint x="470" y="150" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="380" y="150" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- 3. Repository to DB: Query select blocked & flagged -->
+        <mxCell id="msg_query" value="SELECT * FROM waf_logs WHERE classification IN ('attack', 'suspicious')" style="html=1;verticalAlign=bottom;endArrow=block;strokeColor=#000000;fontFamily=Times New Roman;fontSize=9;endFill=1;" edge="1" parent="1" source="act_repo" target="act_db">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="485" y="180" as="sourcePoint" />
+            <mxPoint x="650" y="180" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="560" y="180" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- 4. DB to Repository: Query Result -->
+        <mxCell id="msg_result" value="Query Result (Recordset Log)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;strokeColor=#000000;fontFamily=Times New Roman;fontSize=10;" edge="1" parent="1" source="act_db" target="act_repo">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="650" y="220" as="sourcePoint" />
+            <mxPoint x="485" y="220" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="560" y="220" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- 5. Repository to Controller: data log -->
+        <mxCell id="msg_data" value="Array of WafLogEntry (Data Log)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;strokeColor=#000000;fontFamily=Times New Roman;fontSize=10;" edge="1" parent="1" source="act_repo" target="act_controller">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="470" y="250" as="sourcePoint" />
+            <mxPoint x="295" y="250" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="380" y="250" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- 6. Controller Self-Call: olahStatistikDanGrafik() -->
+        <mxCell id="msg_stats_call" value="olahStatistikDanGrafik()" style="html=1;verticalAlign=bottom;endArrow=block;strokeColor=#000000;fontFamily=Times New Roman;fontSize=10;endFill=1;entryX=1;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="act_controller" target="act_controller_stats">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="300" y="290" as="sourcePoint" />
+            <mxPoint x="320" y="290" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="320" y="300" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_stats_ret" value="Statistik &amp; Grafik Terformat" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;strokeColor=#000000;fontFamily=Times New Roman;fontSize=10;" edge="1" parent="1" source="act_controller_stats" target="act_controller">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="320" y="330" as="sourcePoint" />
+            <mxPoint x="300" y="330" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="310" y="330" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- 7. Controller to Admin: Render dashboard page (Tabel & Grafik) -->
+        <mxCell id="msg_render" value="Render Halaman Dashboard (Tabel &amp; Grafik)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;strokeColor=#000000;fontFamily=Times New Roman;fontSize=10;" edge="1" parent="1" source="act_controller" target="act_admin">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="280" y="380" as="sourcePoint" />
+            <mxPoint x="115" y="380" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="190" y="380" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

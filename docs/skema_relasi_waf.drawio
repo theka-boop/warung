@@ -1,0 +1,117 @@
+<mxfile host="Electron" modified="2026-07-30T00:00:00.000Z" agent="5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/21.6.8 Chrome/114.0.5735.289 Electron/25.8.4 Safari/537.36" version="21.6.8" type="device">
+  <diagram id="diagram_relasi" name="Skema Relasi Basis Data">
+    <mxGraphModel dx="1000" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- Judul Skema -->
+        <mxCell id="title" value="Skema Relasi Basis Data WAF &amp; Keamanan" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14;fontStyle=1;fontFamily=Arial;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="180" y="20" width="460" height="30" as="geometry" />
+        </mxCell>
+        
+        <!-- ==================== TABEL: users ==================== -->
+        <mxCell id="tbl_users" value="users" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;rounded=0;fontSize=12;fontStyle=1;strokeColor=#000000;fillColor=#000000;fontFamily=Arial;fontColor=#ffffff;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="60" y="100" width="180" height="134" as="geometry" />
+        </mxCell>
+        <mxCell id="users_id" value="PK  |  id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fontSize=11;fontStyle=1;" vertex="1" parent="tbl_users">
+          <mxGeometry y="30" width="180" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="users_username" value="    |  username" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fontSize=11;" vertex="1" parent="tbl_users">
+          <mxGeometry y="56" width="180" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="users_password" value="    |  password" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fontSize=11;" vertex="1" parent="tbl_users">
+          <mxGeometry y="82" width="180" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="users_role" value="    |  role" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fontSize=11;" vertex="1" parent="tbl_users">
+          <mxGeometry y="108" width="180" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="users_div" value="" style="line;strokeColor=#000000;direction=south;html=1;" vertex="1" parent="tbl_users">
+          <mxGeometry x="40" y="30" width="10" height="104" as="geometry" />
+        </mxCell>
+        
+        <!-- ==================== TABEL: waf_logs ==================== -->
+        <mxCell id="tbl_logs" value="waf_logs" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;rounded=0;fontSize=12;fontStyle=1;strokeColor=#000000;fillColor=#000000;fontFamily=Arial;fontColor=#ffffff;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="320" y="100" width="220" height="368" as="geometry" />
+        </mxCell>
+        <mxCell id="logs_id" value="PK  |  id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fontSize=11;fontStyle=1;" vertex="1" parent="tbl_logs">
+          <mxGeometry y="30" width="220" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="logs_user_id" value="FK1 |  user_id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fontSize=11;fontStyle=2;" vertex="1" parent="tbl_logs">
+          <mxGeometry y="56" width="220" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="logs_ip" value="    |  ip_address" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fontSize=11;" vertex="1" parent="tbl_logs">
+          <mxGeometry y="82" width="220" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="logs_method" value="    |  request_method" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fontSize=11;" vertex="1" parent="tbl_logs">
+          <mxGeometry y="108" width="220" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="logs_uri" value="    |  request_uri" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fontSize=11;" vertex="1" parent="tbl_logs">
+          <mxGeometry y="134" width="220" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="logs_payload" value="    |  payload" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fontSize=11;" vertex="1" parent="tbl_logs">
+          <mxGeometry y="160" width="220" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="logs_class" value="    |  classification" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fontSize=11;" vertex="1" parent="tbl_logs">
+          <mxGeometry y="186" width="220" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="logs_type" value="    |  attack_type" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fontSize=11;" vertex="1" parent="tbl_logs">
+          <mxGeometry y="212" width="220" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="logs_conf" value="    |  confidence_score" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fontSize=11;" vertex="1" parent="tbl_logs">
+          <mxGeometry y="238" width="220" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="logs_action" value="    |  action_taken" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fontSize=11;" vertex="1" parent="tbl_logs">
+          <mxGeometry y="264" width="220" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="logs_ua" value="    |  user_agent" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fontSize=11;" vertex="1" parent="tbl_logs">
+          <mxGeometry y="290" width="220" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="logs_latency" value="    |  latency_ms" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fontSize=11;" vertex="1" parent="tbl_logs">
+          <mxGeometry y="316" width="220" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="logs_created" value="    |  created_at" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fontSize=11;" vertex="1" parent="tbl_logs">
+          <mxGeometry y="342" width="220" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="logs_div" value="" style="line;strokeColor=#000000;direction=south;html=1;" vertex="1" parent="tbl_logs">
+          <mxGeometry x="45" y="30" width="10" height="338" as="geometry" />
+        </mxCell>
+        
+        <!-- ==================== TABEL: waf_blocked_ips ==================== -->
+        <mxCell id="tbl_blocked" value="waf_blocked_ips" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;rounded=0;fontSize=12;fontStyle=1;strokeColor=#000000;fillColor=#000000;fontFamily=Arial;fontColor=#ffffff;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="600" y="100" width="180" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="blocked_id" value="PK  |  id" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fontSize=11;fontStyle=1;" vertex="1" parent="tbl_blocked">
+          <mxGeometry y="30" width="180" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="blocked_ip" value="UK  |  ip_address" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fontSize=11;fontStyle=1;" vertex="1" parent="tbl_blocked">
+          <mxGeometry y="56" width="180" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="blocked_reason" value="    |  reason" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fontSize=11;" vertex="1" parent="tbl_blocked">
+          <mxGeometry y="82" width="180" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="blocked_at" value="    |  blocked_at" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fontSize=11;" vertex="1" parent="tbl_blocked">
+          <mxGeometry y="108" width="180" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="blocked_expires" value="    |  expires_at" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=4;overflow=hidden;portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fontSize=11;" vertex="1" parent="tbl_blocked">
+          <mxGeometry y="134" width="180" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="blocked_div" value="" style="line;strokeColor=#000000;direction=south;html=1;" vertex="1" parent="tbl_blocked">
+          <mxGeometry x="40" y="30" width="10" height="130" as="geometry" />
+        </mxCell>
+        
+        <!-- ==================== KONEKSI / RELASI ==================== -->
+        <!-- Relasi fisik: waf_logs (user_id) ke users (id) -->
+        <mxCell id="rel_logs_users" value="" style="fontSize=12;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#000000;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="logs_user_id" target="users_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Relasi logis: waf_logs (ip_address) ke waf_blocked_ips (ip_address) -->
+        <mxCell id="rel_logs_blocked" value="" style="fontSize=12;html=1;endArrow=block;endFill=1;endSize=6;strokeColor=#000000;dashed=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="blocked_ip" target="logs_ip">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
